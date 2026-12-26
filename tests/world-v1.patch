@@ -1,0 +1,274 @@
+--- a/server/engine.js
++++ b/server/engine.js
+@@ -1,10 +1,4 @@
+-import {
+-  compareWorlds,
+-  decisionContext,
+-  worldView,
+-  format,
+-  refreshWorlds,
+-} from "./worlds.js";
++import { decisionContext, worldView, format, refreshWorlds } from "./worlds.js";
+ import {
+   init,
+   copyFiles,
+@@ -14,7 +8,6 @@
+   files,
+ } from "./workspace.js";
+ import {
+-  literals,
+   recordPoint,
+   forkFiles,
+   stress,
+@@ -438,16 +431,7 @@
+           if (!closing && t.diagnostics !== false && t.compute && !t.host) {
+             for (const c of t.calculations.slice(-4)) {
+               if (
+-                (t.stress || []).some(
+-                  (s) =>
+-                    s.id === c.id &&
+-                    (s.splits ||
+-                      s.splitError ||
+-                      s.note ||
+-                      !literals(c.command).some((v) =>
+-                        /(^|_)(avg|average|mean)(_|$)/i.test(v.name),
+-                      )),
+-                ) ||
++                (t.stress || []).some((s) => s.id === c.id) ||
+                 token.checked?.has(c.id)
+               )
+                 continue;
+@@ -455,11 +439,7 @@
+               const job = stress(work, t, c, token.controller.signal)
+                 .then((x) => {
+                   if (x && live()) {
+-                    const prior = t.stress?.find((s) => s.id === c.id);
+-                    if (prior) {
+-                      prior.splits = x.splits || [];
+-                      prior.splitError = x.splitError || x.note;
+-                    } else (t.stress ??= []).push(x);
++                    (t.stress ??= []).push(x);
+                     save(t);
+                   }
+                 })
+@@ -473,9 +453,6 @@
+           const o = observation(t, state);
+           const env = environment(t, peers(t));
+           if (enabled) {
+-            const sameEvidence = compareWorlds(t);
+-            if (sameEvidence.length)
+-              env.相同约束与选项名下的模型差异 = sameEvidence.slice(0, 3);
+             const alternatives = decisionContext(t, peers(t));
+             if (alternatives.length) env.决策对照 = alternatives;
+             env.有限域计算接口 = format;
+@@ -1312,7 +1289,6 @@
+       graph: status(t),
+       cognition: knowledge(t),
+       modelView: modelView(t),
+-      modelPairs: compareWorlds(t),
+       worldView: [t, ...peers(t)].flatMap((p) =>
+         worldView(p).map((m) => ({ ...m, session: p.id })),
+       ),
+--- a/server/models.js
++++ b/server/models.js
+@@ -74,8 +74,9 @@
+   return { changes, reversals: reversals.slice(0, 10), sample };
+ }
+ export async function stress(work, t, c, signal) {
+-  const all = literals(c.command).filter((v) => v.value !== 0);
+-  const vars = all.slice(0, 5);
++  const vars = literals(c.command)
++    .filter((v) => v.value !== 0)
++    .slice(0, 5);
+   if (!vars.length || c.error || !c.snapshot) return;
+   const result = {
+     id: c.id,
+@@ -86,10 +87,7 @@
+     domain: "脚本常量缩放，未验证现实可行性",
+   };
+   const end = Date.now() + 6000;
+-  const cache = new Map();
+   const execute = async (values) => {
+-    const key = JSON.stringify(values);
+-    if (cache.has(key)) return cache.get(key);
+     const timeout = Math.min(end - Date.now(), 1600);
+     if (timeout <= 0) throw Error("本次诊断预算用尽");
+     const command = vary(c.command, values);
+@@ -101,8 +99,7 @@
+       { command, transient: true, timeout, signal },
+     );
+     if (r.error) throw Error(r.error);
+-    cache.set(key, r.output.trim());
+-    return cache.get(key);
++    return r.output.trim();
+   };
+   try {
+     const base = await execute({});
+@@ -110,12 +107,7 @@
+       result.note = "原输出未复现";
+       return result;
+     }
+-    try {
+-      result.splits = await splitRuns(c, all.slice(0, 32), execute);
+-    } catch (e) {
+-      if (signal?.aborted) return;
+-      result.splitError = e.message;
+-    }
++    result.splits = await splitRuns(c, vars, execute);
+     const combinations = vars.flatMap((v) =>
+       [0.5, 2].map((k) => ({ [v.name]: v.value * k })),
+     );
+--- a/server/worlds.js
++++ b/server/worlds.js
+@@ -211,12 +211,6 @@
+         denominator: d.name,
+         reference: d.value,
+         conditional: [l, h],
+-        margins: [l - d.value, h - d.value],
+-        robust: [],
+-        maxRegret: {
+-          output: Math.max(d.value - l, d.value - h),
+-          reference: Math.max(l - d.value, h - d.value),
+-        },
+         base: mid[i].at(-2),
+         switchWeight: (d.value - l) / (h - l),
+       });
+@@ -243,7 +237,6 @@
+   }
+   return {
+     variable: v.name,
+-    weights: { population: [0.5, 0.5], target: null },
+     mean: v.value,
+     submeans: [v.value * 0.5, v.value * 1.5],
+     rows,
+@@ -308,15 +301,15 @@
+       id: f.name,
+       hash,
+       time: Date.now(),
+-      version:
+-        1 +
+-        (old?.version ||
+-          t.worldHistory?.findLast((m) => m.id === f.name)?.version ||
+-          0),
++      version: 1 + (old?.version || 0),
+     };
+     try {
+       if (!raw) throw Error("空模型或文件超过64 KiB");
+       Object.assign(m, solve(JSON.parse(raw)));
++      m.sources = m.spec.constraints.map((c) => [
++        c.ref,
++        latest(t.sources || []).some((x) => x.id === c.ref && x.verified),
++      ]);
+     } catch (e) {
+       m.error = e.message.slice(0, 260);
+     }
+@@ -340,7 +333,7 @@
+         id: s.id,
+         origin: "系统均值分解",
+         scope:
+-          "假设情景，仅约束总体均值。末两列按输出值和比值解析，业务含义未核实",
++          "仅保持总体均值的假设情景。等人数不约束指定对象的组别权重，末两列比值与语义待核",
+         affected: affected(t, [s.id]),
+         ...m,
+         conflict: !!m.rows.length || !!(m.rank && !m.rank.common.length),
+@@ -349,10 +342,6 @@
+   for (const m of t.worlds || []) {
+     list.push({
+       ...m,
+-      sources: m.spec?.constraints.map((c) => [
+-        c.ref,
+-        latest(t.sources || []).some((x) => x.id === c.ref && x.verified),
+-      ]),
+       origin: "工作区模型",
+       scope: "仅限声明的有限域及约束，来源匹配不证明约束成立",
+       conflict: !!m.common && !m.common.length,
+@@ -375,30 +364,18 @@
+           来源: [m.session, m.id, m.variable],
+           类型: m.origin,
+           限定: m.scope,
+-          对应判断: latest(
+-            [t, ...peers].find((p) => p?.id === m.session)?.claims || [],
+-          )
+-            .filter(
+-              (c) =>
+-                m.affected.some(([id]) => id === c.id) && c.state !== "撤回",
+-            )
+-            .slice(-4)
+-            .map((c) => [c.id, c.text.slice(0, 220)]),
+-          已约束的总体权重: m.weights?.population,
+-          目标对象权重: m.weights?.target,
++          对应判断: m.affected,
+           总体均值: m.mean,
+           等人数子群均值: m.submeans,
+-          同一行相反排序: m.rows.slice(0, 4).map((r) => ({
+-            行: r.line,
+-            首列: r.index,
+-            比较基准: [r.denominator, r.reference],
+-            基准差额: r.base - r.reference,
+-            两组输出: r.conditional,
+-            两组差额: r.margins,
+-            两组共同优胜项: r.robust,
+-            最大机会损失: r.maxRegret,
+-            第二组权重打平点: r.switchWeight,
+-          })),
++          同一行相反排序: m.rows
++            .slice(0, 4)
++            .map((r) => ({
++              行: r.line,
++              首列: r.index,
++              比较基准: [r.denominator, r.reference],
++              两组输出: r.conditional,
++              第二组权重打平点: r.switchWeight,
++            })),
+           数值降序: m.rank,
+           ...(!m.rows.length && !m.rank
+             ? { 两组输出片段: m.samples.map((s) => s.slice(0, 240)) }
+@@ -410,7 +387,6 @@
+           对应判断: m.affected,
+           异常: m.error,
+           名称: m.title,
+-          约束来源及引文匹配: m.sources,
+           可行数: m.feasible,
+           组合数: m.count,
+           共同最优: m.common,
+@@ -421,40 +397,3 @@
+         },
+   );
+ }
+-
+-// Compare decision rules only on literally identical observation sets and action labels
+-// within one workspace. A matching citation ID in another session may differ.
+-export function compareWorlds(t) {
+-  const groups = new Map();
+-  for (const m of t.worlds || []) {
+-    if (m.error || !m.spec?.constraints.length) continue;
+-    const { domains, constraints, actions } = m.spec;
+-    const key = digest(
+-      JSON.stringify([domains, constraints, Object.keys(actions).sort()]),
+-    );
+-    if (!groups.has(key)) groups.set(key, []);
+-    groups.get(key).push(m);
+-  }
+-  const pairs = [];
+-  for (const [hash, models] of groups) {
+-    for (const [i, a] of models.entries())
+-      for (const b of models.slice(i + 1)) {
+-        const common = a.common.filter((k) => b.common.includes(k));
+-        const flip = !!(a.common.length && b.common.length && !common.length);
+-        const differentPrior =
+-          JSON.stringify(a.spec.probabilities) !==
+-          JSON.stringify(b.spec.probabilities);
+-        pairs.push({
+-          hash,
+-          models: [a.id, b.id],
+-          versions: [a.version, b.version],
+-          common,
+-          flip,
+-          differentPrior,
+-          winners: [a.common, b.common],
+-          assumptions: [a.spec.assumptions, b.spec.assumptions],
+-        });
+-      }
+-  }
+-  return pairs.sort((a, b) => Number(b.flip) - Number(a.flip));
+-}

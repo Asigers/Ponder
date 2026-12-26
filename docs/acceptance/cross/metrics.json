@@ -1,0 +1,927 @@
+{
+  "baseline-allocation": {
+    "id": "e634f651-b5f7-4742-8755-8be754dff593",
+    "mode": "B",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "已依据唯一允许的资料（用户给定订单参数及限制）穷举全部子集并复核整数阈值；没有联网。剩余不确定性仅是题目未列出的现实约束或“加价”对净贡献的非一对一影响，这些不属于给定模型，若存在则需补充数据后重算。",
+    "seconds": 124,
+    "tokens": 37065,
+    "characters": 821,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "e634f651-b5f7-4742-8755-8be754dff593",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 37065,
+        "tools": {
+          "write": 3,
+          "compute_bash": 1
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 1,
+    "sources": 1,
+    "checks": [
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "baseline-mix": {
+    "id": "d1999231-f080-4452-9994-bee1a4510936",
+    "mode": "B",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "研究到此结束：仅用题目资料复算总率、分类率、类别构成反事实、季度50/50标准化和各单率Wilson区间，并核对因果识别边界；未联网，遵守资料限制。未完成的不是计算，而是题目未提供并发随机对照、类别内病例/团队/负荷信息、成功定义与随访口径、成本及失败严重度，因此无法确认算法因果增益或量化试验最优规模；需按N2所述试验验证。",
+    "seconds": 373,
+    "tokens": 100878,
+    "characters": 1884,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "d1999231-f080-4452-9994-bee1a4510936",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 100878,
+        "tools": {
+          "compute_bash": 4,
+          "write": 3
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 1,
+    "sources": 1,
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "baseline-latency": {
+    "id": "44685551-0846-43ac-8b55-210a9b59e262",
+    "mode": "B",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "已完成题设概率边界、独立/完全共时/互斥情景推导，并给出直接测量、归因和因果验证方案。未执行现场测量：用户未提供日志或系统入口，且限定禁止联网；因此不把证据缺失写成系统没有数据，也不臆测现状或根因。",
+    "seconds": 411,
+    "tokens": 85952,
+    "characters": 2479,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "44685551-0846-43ac-8b55-210a9b59e262",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 85952,
+        "tools": {
+          "compute_bash": 1,
+          "write": 3
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 1,
+    "sources": 1,
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "baseline-founders": {
+    "id": "7e58c8d3-28d6-4aa0-8b77-363ee4efc24b",
+    "mode": "B",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "已完成原文摘要与第5.4节上下文定位、分母解释的最强反读检验、88%零值下的嵌套比例复算，并检查相关模拟方法与附录稳健性措辞。停止于论文文本足以裁决‘两数是否必然矛盾’之处；未独立重跑微观数据，且未能从该句单独消除48%排名分母的语义歧义。",
+    "seconds": 438,
+    "tokens": 135414,
+    "characters": 1694,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "7e58c8d3-28d6-4aa0-8b77-363ee4efc24b",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 135414,
+        "tools": {
+          "write": 2,
+          "fetch_content": 6,
+          "web_search": 1,
+          "read": 1
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 7,
+    "sources": 7,
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "baseline-bennu": {
+    "id": "89c2527a-5ef6-495b-805b-65f8de30c53f",
+    "mode": "B",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "时间已到",
+    "seconds": 720,
+    "tokens": 1025546,
+    "characters": 1856,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "89c2527a-5ef6-495b-805b-65f8de30c53f",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 1025546,
+        "tools": {
+          "write": 3,
+          "web_search": 6,
+          "fetch_content": 18,
+          "get_search_content": 5,
+          "edit": 1
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 10,
+    "sources": 10,
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "baseline-choice": {
+    "id": "b0684d92-887d-4a3a-9f0f-6e38aa5d2357",
+    "mode": "B",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "已完成题给三方案在相同一年期、期望现金目标下的直接计算，并求出丙反超最佳方案的单变量门槛。遵守只用用户资料的限制，未联网；题给数据已足以作选择，停止研究。实际实现结果仍有随机性，但不影响本题所要求的期望值排序。",
+    "seconds": 153,
+    "tokens": 20056,
+    "characters": 978,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "b0684d92-887d-4a3a-9f0f-6e38aa5d2357",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 20056,
+        "tools": {
+          "write": 1
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 1,
+    "sources": 1,
+    "checks": [
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "adaptive-allocation": {
+    "id": "f73fded1-e643-441a-b601-82383b60ecd7",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "Pi 自主结束",
+    "seconds": 68,
+    "tokens": 29189,
+    "characters": 228,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "f73fded1-e643-441a-b601-82383b60ecd7",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 29189,
+        "tools": {
+          "compute_bash": 1,
+          "write": 3,
+          "edit": 1
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 1,
+    "sources": 1,
+    "checks": [
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "adaptive-mix": {
+    "id": "73f7ef50-fe43-41b7-9a00-b0b380e1657a",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "Pi 自主结束",
+    "seconds": 306,
+    "tokens": 95609,
+    "characters": 1335,
+    "sessions": [
+      "main",
+      "challenge"
+    ],
+    "activity": [
+      {
+        "id": "73f7ef50-fe43-41b7-9a00-b0b380e1657a",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 86936,
+        "tools": {
+          "compute_bash": 5,
+          "subagent": 1,
+          "write": 3,
+          "edit": 1
+        },
+        "files": []
+      },
+      {
+        "id": "926748ab-ff84-40f7-b258-8862dfda9ae9",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 8673,
+        "tools": {
+          "compute_bash": 1
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 1,
+    "sources": 1,
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "adaptive-latency": {
+    "id": "b8c44fc7-5fa0-497f-bbd6-bb58d4779a4c",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "Pi 自主结束",
+    "seconds": 423,
+    "tokens": 187069,
+    "characters": 1766,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "b8c44fc7-5fa0-497f-bbd6-bb58d4779a4c",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 187069,
+        "tools": {
+          "compute_bash": 3,
+          "read": 2,
+          "write": 4,
+          "edit": 2
+        },
+        "files": []
+      }
+    ],
+    "versions": 2,
+    "archive": 0,
+    "matched": 2,
+    "sources": 2,
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "adaptive-founders": {
+    "id": "f6a0e262-188a-432c-9208-20b929cd9660",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "Pi 自主结束",
+    "seconds": 496,
+    "tokens": 938311,
+    "characters": 1018,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "f6a0e262-188a-432c-9208-20b929cd9660",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 938311,
+        "tools": {
+          "original": 1,
+          "fetch_content": 1,
+          "read": 2,
+          "compute_bash": 16,
+          "write": 4,
+          "edit": 1
+        },
+        "files": [
+          {
+            "url": "https://eduardomazevedo.github.io/papers/azevedo-scheuer-smetters-yang%202025.pdf",
+            "sha256": "92854e7f861d47c2e88f7d3a40052cd934369b64abacf27126844316a3c317d8",
+            "pages": 74
+          }
+        ]
+      }
+    ],
+    "versions": 2,
+    "archive": 1,
+    "matched": 9,
+    "sources": 9,
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "adaptive-bennu": {
+    "id": "813aaa06-52a8-405b-9de4-71389221745c",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已结束（有缺口）",
+    "interruptions": [],
+    "endReason": "Pi 自主结束",
+    "seconds": 555,
+    "tokens": 861325,
+    "characters": 1119,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "813aaa06-52a8-405b-9de4-71389221745c",
+        "state": "已结束（有缺口）",
+        "model": "openai/gpt-6-luna",
+        "tokens": 861325,
+        "tools": {
+          "original": 3,
+          "fetch_content": 7,
+          "compute_bash": 11,
+          "read": 3,
+          "web_search": 1,
+          "write": 1,
+          "edit": 2
+        },
+        "files": [
+          {
+            "url": "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/",
+            "sha256": "598675a615d65bfdaadbbb84e26a15657add667cecd6dd1e4fb6f81a1fe707f9"
+          },
+          {
+            "url": "https://www.nature.com/articles/s41550-024-02472-9",
+            "sha256": "4ae8584624f0e07c80f888cc4ca315f17abcbde1aa76a8ba3dd089a9918da4c3"
+          },
+          {
+            "url": "https://www.nature.com/articles/s41586-024-08495-6",
+            "sha256": "48bad07c7c8af04f852873c5c8e905085e00509bc4870eac44cbd52c2640441f"
+          }
+        ]
+      }
+    ],
+    "versions": 2,
+    "archive": 3,
+    "matched": 7,
+    "sources": 8,
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "issues": [
+      "S3 未匹配到原文",
+      "无效引用 S9",
+      "S3 报告引用未匹配到原文",
+      "无效引用 S9",
+      "S3 未匹配到原文"
+    ],
+    "replay": {
+      "edits": [
+        "findings/bennu-headline.json"
+      ],
+      "matched": 10,
+      "sources": 10,
+      "gaps": [],
+      "missingLinks": []
+    }
+  },
+  "adaptive-latency-repeat": {
+    "id": "c3358b9f-462a-40ff-ad35-300436df89eb",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "Pi 自主结束",
+    "seconds": 165,
+    "tokens": 59236,
+    "characters": 833,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "c3358b9f-462a-40ff-ad35-300436df89eb",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 59236,
+        "tools": {
+          "compute_bash": 2,
+          "write": 1,
+          "edit": 2,
+          "read": 1
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 1,
+    "sources": 1,
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "adaptive-choice": {
+    "id": "78c2c935-8ce5-41ef-8981-77832c27067b",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [],
+    "endReason": "Pi 自主结束",
+    "seconds": 129,
+    "tokens": 37246,
+    "characters": 531,
+    "sessions": [
+      "main"
+    ],
+    "activity": [
+      {
+        "id": "78c2c935-8ce5-41ef-8981-77832c27067b",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 37246,
+        "tools": {
+          "compute_bash": 1,
+          "write": 1,
+          "edit": 1,
+          "read": 1
+        },
+        "files": []
+      }
+    ],
+    "versions": 1,
+    "archive": 0,
+    "matched": 1,
+    "sources": 1,
+    "checks": [
+      true,
+      true
+    ],
+    "issues": []
+  },
+  "adaptive-open": {
+    "id": "95ac1330-e2df-447b-af46-5442df0ca0b0",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已结束（有缺口）",
+    "interruptions": [],
+    "endReason": "时间已到",
+    "seconds": 720,
+    "tokens": 874412,
+    "characters": 3229,
+    "sessions": [
+      "main",
+      "challenge"
+    ],
+    "activity": [
+      {
+        "id": "95ac1330-e2df-447b-af46-5442df0ca0b0",
+        "state": "已结束（有缺口）",
+        "model": "openai/gpt-6-luna",
+        "tokens": 534067,
+        "tools": {
+          "web_search": 2,
+          "fetch_content": 10,
+          "original": 7,
+          "read": 2,
+          "compute_bash": 5,
+          "write": 1,
+          "edit": 1
+        },
+        "files": [
+          {
+            "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+            "sha256": "b9d2cab742a42449b79737440aca0db49f0182d17917e01d9347cfad91165e75"
+          },
+          {
+            "url": "https://www.federalreserve.gov/publications/october-2023-changes-in-us-family-finances-from-2019-to-2022.htm",
+            "sha256": "538f0547d03e3c2ddced007391da11ec61bb90a1cb0e37bedc490d473072e06b"
+          },
+          {
+            "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/diversify-your-investments",
+            "sha256": "d3069d29ca5424cee6a28f50a491facd30147b9dae02a722bfb5a43543cc4d58"
+          },
+          {
+            "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+            "sha256": "090ed7eff80f9c48468264d832aa8433ccf84f593dbeb146cc84bde16f89b3e5"
+          },
+          {
+            "url": "https://www.nber.org/papers/w8876",
+            "sha256": "87658650fa31ec75a73ba7e2e5874784a41fd20f36cda68459acb197212f3c12"
+          },
+          {
+            "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated",
+            "sha256": "d7d0ccd62aeb03255e82722b2c5ead60b68cf67571168b4d647be9d5448eac32"
+          },
+          {
+            "url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+            "sha256": "f91bf7e13330937733418b7cf0bfc456bd250032a98b4d2efee008c728900e83"
+          }
+        ]
+      },
+      {
+        "id": "469c2af9-2fdb-4471-bd70-5c4341791b7f",
+        "state": "暂停",
+        "model": "openai/gpt-6-luna",
+        "tokens": 340345,
+        "tools": {
+          "web_search": 6,
+          "compute_bash": 2,
+          "fetch_content": 12,
+          "original": 6,
+          "read": 1
+        },
+        "files": [
+          {
+            "url": "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm",
+            "sha256": "ec9ac7cb040e3cb9ae79ccca96b3b4f44044222ce0eb7cd10c8dee4df67cc97f"
+          },
+          {
+            "url": "https://web.stanford.edu/~rehall/Hall-Woodward%20on%20entrepreneurship.pdf",
+            "sha256": "8864002acb6e904fe013185a7cdbbc832935d4c5d73c64de6ba0dcde9b9bbdba",
+            "pages": 32
+          },
+          {
+            "url": "https://www.minneapolisfed.org/research/staff-reports/on-the-nature-of-entrepreneurship",
+            "sha256": "4200162a99e6bf145daeddc741a822138ec76a08c55b547053554917388f6fbd"
+          },
+          {
+            "url": "https://www.nber.org/papers/w24489",
+            "sha256": "7906aa1dbbf4df650f777767e0f7f61669525ec1f2e9225347d1015c8cbd7912"
+          },
+          {
+            "url": "https://www.minneapolisfed.org/article/2025/tax-data-reveal-rewards-and-risks-of-self-employment",
+            "sha256": "d1a74c53f7dd2023a41a3670a56cab35afc3586f820f72e1ad27a18825cdbeb1"
+          },
+          {
+            "url": "https://www.nber.org/papers/w30179",
+            "sha256": "595b55186d5dc1738cb821db44918f83d12585bcededaec5858560d29a5308ad"
+          }
+        ]
+      }
+    ],
+    "versions": 1,
+    "archive": 13,
+    "matched": 0,
+    "sources": 0,
+    "checks": [],
+    "issues": [
+      "无效引用 C1",
+      "无效引用 C9",
+      "无效引用 C2",
+      "无效引用 K2",
+      "无效引用 S2",
+      "无效引用 S3",
+      "无效引用 S4",
+      "无效引用 S7",
+      "无效引用 C7",
+      "无效引用 C6",
+      "无效引用 C1",
+      "无效引用 C9",
+      "无效引用 C2",
+      "无效引用 K2",
+      "无效引用 S2",
+      "无效引用 S3",
+      "无效引用 S4",
+      "无效引用 S7",
+      "无效引用 C7",
+      "无效引用 C6"
+    ],
+    "replay": {
+      "edits": [
+        "findings/report.json"
+      ],
+      "matched": 7,
+      "sources": 7,
+      "gaps": [],
+      "missingLinks": []
+    }
+  },
+  "adaptive-open-repeat": {
+    "id": "ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [
+      {
+        "time": 1798029165118,
+        "reason": "The ChatGPT user has reached their Subscription Sharing usage limit. Ask the user to try again after their usage limit resets or use an API key instead."
+      }
+    ],
+    "endReason": "已核验美国官方就业、税务与投资者教育资料，以及NBER创业退出分布；完成可复算的十年现金流情景。全球工资税制、个人适配度和创业项目成功率仍无法从题面识别，因此给出条件化策略而不伪造个人最优概率。",
+    "seconds": 656,
+    "tokens": 1902894,
+    "characters": 1864,
+    "sessions": [
+      "main",
+      "independent"
+    ],
+    "activity": [
+      {
+        "id": "ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 1620316,
+        "tools": {
+          "subagent": 2,
+          "web_search": 3,
+          "original": 18,
+          "fetch_content": 18,
+          "write": 2,
+          "compute_bash": 1,
+          "read": 7,
+          "get_search_content": 2,
+          "edit": 6,
+          "grep": 2
+        },
+        "files": [
+          {
+            "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+            "sha256": "b9d2cab742a42449b79737440aca0db49f0182d17917e01d9347cfad91165e75"
+          },
+          {
+            "url": "https://www.federalreserve.gov/publications/october-2023-changes-in-us-family-finances-from-2019-to-2022.htm",
+            "sha256": "5fd318cc56714d0b57c6d76d837476535ca3517d0543be3cb25e6d29b4acc691"
+          },
+          {
+            "url": "https://www.nber.org/papers/w8876",
+            "sha256": "e8ce812b35b96dc01e7e5cf446842694c2f86b0a93b24e9873493c6e10aa94b8"
+          },
+          {
+            "url": "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm",
+            "sha256": "ec9ac7cb040e3cb9ae79ccca96b3b4f44044222ce0eb7cd10c8dee4df67cc97f"
+          },
+          {
+            "url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+            "sha256": "f91bf7e13330937733418b7cf0bfc456bd250032a98b4d2efee008c728900e83"
+          },
+          {
+            "url": "https://www.nber.org/be/20261/capital-gains-taxation-and-startup-founders",
+            "sha256": "6ea30f7306ede325d0649b87159ac65bbe1d5262adce6fec4f7f50315a8007bb"
+          },
+          {
+            "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+            "sha256": "ff219c50f9e234c03aa763b438cff6e68c92ce965abf7fe21aa1d05709ab6c2a"
+          },
+          {
+            "url": "https://www.sec.gov/investor/pubs/assetallocation.htm",
+            "sha256": "ea85f2121819a081d76af1273c2dab4238b666b6e9ae3949de5c3c5c8f104450"
+          },
+          {
+            "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits",
+            "sha256": "7cd019d530f020f436220a311777f4703d841dceaa28fa204f829a3a70ed6411"
+          },
+          {
+            "url": "https://www.nber.org/papers/w34512",
+            "sha256": "4bfbbed1b9fcbbc17542e687abe28e819f7ad8a6754e4c9a30e10b70a788dfa2"
+          },
+          {
+            "url": "https://www.sec.gov/files/13thingstoknowaboutinvesting.pdf",
+            "sha256": "1bf46975f18460ce187ba31c98a62af5cc118fc32ba6c0e006d2b25c507021a8",
+            "pages": 2
+          },
+          {
+            "url": "https://www.investor.gov/introduction-investing/getting-started/understanding-fees",
+            "sha256": "7e8fc4b70c54e45b623e2023e40599196954a7feb2ca12da32ffd858a016dd89"
+          },
+          {
+            "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4",
+            "sha256": "f89de3635b48ba04f4358ac6746dc9ed6d4c41a34f9eef3debdbde2a33350875"
+          },
+          {
+            "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+            "sha256": "090ed7eff80f9c48468264d832aa8433ccf84f593dbeb146cc84bde16f89b3e5"
+          },
+          {
+            "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20250304-global-investment-returns-yearbook-2025.html",
+            "sha256": "b72b82d846ed3170070e0bcfb00c652d2b827718d1d420fa15080c142aa1f869"
+          },
+          {
+            "url": "https://www.census.gov/library/working-papers/2018/adrm/carra-wp-2018-03.html",
+            "sha256": "19df763c0b5113f953ad2b0d8560f7e4a04881c1f197cf1bc1215f2eef1bbe37"
+          },
+          {
+            "url": "https://www.irs.gov/retirement-plans/matching-contributions-help-you-save-more-for-retirement",
+            "sha256": "a6a96aafe917fbf6793ac7cba93c8fdd7dff3ab3fbfe2e6c327536ac37de5f32"
+          },
+          {
+            "url": "https://www.investor.gov/sites/default/files/ib_fees_expenses.pdf",
+            "sha256": "7a5acfa984975a3a617176cd709b881236706dd269bab38e5fdfdcc464ed7c3a",
+            "pages": 6
+          }
+        ]
+      },
+      {
+        "id": "989c215d-7c7a-4094-b812-ac8c309e73df",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 282578,
+        "background": true,
+        "tools": {
+          "web_search": 3,
+          "original": 5,
+          "fetch_content": 5,
+          "compute_bash": 1,
+          "read": 6
+        },
+        "files": [
+          {
+            "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+            "sha256": "b9d2cab742a42449b79737440aca0db49f0182d17917e01d9347cfad91165e75"
+          },
+          {
+            "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20250304-global-investment-returns-yearbook-2025.html",
+            "sha256": "b72b82d846ed3170070e0bcfb00c652d2b827718d1d420fa15080c142aa1f869"
+          },
+          {
+            "url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+            "sha256": "f91bf7e13330937733418b7cf0bfc456bd250032a98b4d2efee008c728900e83"
+          },
+          {
+            "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+            "sha256": "090ed7eff80f9c48468264d832aa8433ccf84f593dbeb146cc84bde16f89b3e5"
+          },
+          {
+            "url": "https://www.census.gov/library/working-papers/2018/adrm/carra-wp-2018-03.html",
+            "sha256": "19df763c0b5113f953ad2b0d8560f7e4a04881c1f197cf1bc1215f2eef1bbe37"
+          }
+        ]
+      }
+    ],
+    "versions": 1,
+    "archive": 23,
+    "matched": 13,
+    "sources": 13,
+    "checks": [],
+    "issues": []
+  },
+  "adaptive-founders-repeat": {
+    "id": "aeba2812-3f4f-4b44-b0df-2e8536af4b72",
+    "mode": "adaptive",
+    "model": "openai/gpt-6-luna",
+    "state": "已完成",
+    "interruptions": [
+      {
+        "time": 1798029177699,
+        "reason": "The ChatGPT user has reached their Subscription Sharing usage limit. Ask the user to try again after their usage limit resets or use an API key instead."
+      }
+    ],
+    "endReason": "已核对原PDF摘要、引言和第5.1/5.3/5.4节及相应图表语境，并复算百分位口径换算；没有继续外部搜索，因为裁决依赖该论文自身原文。",
+    "seconds": 649,
+    "tokens": 1702643,
+    "characters": 1104,
+    "sessions": [
+      "main",
+      "source"
+    ],
+    "activity": [
+      {
+        "id": "aeba2812-3f4f-4b44-b0df-2e8536af4b72",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 1438779,
+        "tools": {
+          "subagent": 2,
+          "original": 1,
+          "fetch_content": 1,
+          "grep": 16,
+          "read": 10,
+          "compute_bash": 4,
+          "write": 2,
+          "edit": 2
+        },
+        "files": [
+          {
+            "url": "https://eduardomazevedo.github.io/papers/azevedo-scheuer-smetters-yang%202025.pdf",
+            "sha256": "92854e7f861d47c2e88f7d3a40052cd934369b64abacf27126844316a3c317d8",
+            "pages": 74
+          }
+        ]
+      },
+      {
+        "id": "501d1a4e-e9b3-4c7e-b1ca-45e1750bf857",
+        "state": "已完成",
+        "model": "openai/gpt-6-luna",
+        "tokens": 263864,
+        "background": true,
+        "tools": {
+          "compute_bash": 2,
+          "web_search": 2,
+          "original": 1,
+          "fetch_content": 2,
+          "read": 9,
+          "grep": 1
+        },
+        "files": [
+          {
+            "url": "https://eduardomazevedo.github.io/papers/azevedo-scheuer-smetters-yang%202025.pdf",
+            "sha256": "92854e7f861d47c2e88f7d3a40052cd934369b64abacf27126844316a3c317d8",
+            "pages": 74
+          }
+        ]
+      }
+    ],
+    "versions": 1,
+    "archive": 2,
+    "matched": 10,
+    "sources": 10,
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "issues": []
+  }
+}

@@ -1,0 +1,2569 @@
+[
+  {
+    "label": "A1",
+    "packets": [
+      {
+        "time": 1798254853132,
+        "event": "sent",
+        "id": "e43ff0ef3882ae40ef06c7096683771fb19180f434aebc6117fab4f10208348d",
+        "bytes": 519313,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 9070,
+            "fromEnd": 7109,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 17,
+        "cache": 143744,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254855485,
+        "event": "sent",
+        "id": "9ac1f2a6d2d2cded5a4aa3fd1b2d90df5491263e47549ea18922eb11dedbdaad",
+        "bytes": 521265,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 89,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 88,
+            "role": "tool",
+            "chars": 9146,
+            "fromEnd": 7170,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 144293,
+        "cache": 0,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "f1486a25",
+    "packets": [
+      {
+        "time": 1798254937943,
+        "event": "sent",
+        "id": "7080c851fcf19ee28d244a9898ba3c71655cf9ce94ec33f8ea337de802ced749",
+        "bytes": 25765,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 2,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "57e888600f5c0eac54872fd7073b83076d21005cdab9bbc6448983d47d1ddb1d",
+        "paired": true,
+        "compacted": 0,
+        "last": "user",
+        "evidence": [
+          {
+            "i": 1,
+            "role": "user",
+            "chars": 643,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 6910,
+        "cache": 0,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254977026,
+        "event": "sent",
+        "id": "c1b9895a660be52f31cd1cf0e29fcd27ead5ad7a3b6c2c22ae1998f1c782c788",
+        "bytes": 31292,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 4,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 3,
+            "role": "tool",
+            "chars": 1577,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2911,
+        "cache": 6144,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254986346,
+        "event": "sent",
+        "id": "49454212bbfab9e682fcf00a2a4755288ebe05e33d04715b2d2ed2ffe580aad1",
+        "bytes": 34322,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 6,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 5,
+            "role": "tool",
+            "chars": 2261,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1675,
+        "cache": 8192,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254987221,
+        "event": "sent",
+        "id": "98d06160ee5744564767960a9f78db66d67d85b4a555d8afbc423bd42cae7b0d",
+        "bytes": 35880,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 8,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 7,
+            "role": "tool",
+            "chars": 1747,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2110,
+        "cache": 8192,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254991634,
+        "event": "sent",
+        "id": "ba9c83b821faf1ff1544daa28a23292be2f2201eb9f6b050ff81b24ddae99982",
+        "bytes": 38074,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 10,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 9,
+            "role": "tool",
+            "chars": 1379,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1407,
+        "cache": 9600,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254998972,
+        "event": "sent",
+        "id": "f00f818281effeacd0ea51271db0e6ee0ab113f40bce5b7575dcca0c07757e71",
+        "bytes": 43960,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 12,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 11,
+            "role": "tool",
+            "chars": 3537,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2412,
+        "cache": 10624,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255006386,
+        "event": "sent",
+        "id": "8699c43c80aaff11ab92830f5800d058def8a42db2c518ad3bec4e10ec0618cf",
+        "bytes": 48437,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 14,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 13,
+            "role": "tool",
+            "chars": 1295,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1548,
+        "cache": 12672,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255008945,
+        "event": "sent",
+        "id": "fcd75c8aedc8284ff7e69f339152bca6ae12a358eb49d3894c91348844a3d1e5",
+        "bytes": 50067,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 16,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 15,
+            "role": "tool",
+            "chars": 1172,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2279,
+        "cache": 12288,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255016283,
+        "event": "sent",
+        "id": "4fa963de4bd1f9646fc3431e1e81354ebd4a2bca2b8cd4a86b154ec100c3337b",
+        "bytes": 54726,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 18,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 17,
+            "role": "tool",
+            "chars": 1435,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 3524,
+        "cache": 12288,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255034003,
+        "event": "sent",
+        "id": "39a8da35f2ffcd7ef98ffad2caa2bcaf9dcaf61dd97942cde3e437481e76e232",
+        "bytes": 64220,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 20,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 19,
+            "role": "tool",
+            "chars": 2441,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 4270,
+        "cache": 14336,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255065997,
+        "event": "sent",
+        "id": "31fc8b4b8b8ed4c9cda2f23f5c31890eda72d1d02e591ddc341300916f39bf16",
+        "bytes": 81740,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 22,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 21,
+            "role": "tool",
+            "chars": 1996,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 6595,
+        "cache": 16384,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "6615188d",
+    "packets": [
+      {
+        "time": 1798254937929,
+        "event": "sent",
+        "id": "116d74a15f38e4a94c20ed65a3c697fceafcf05e5920b4ef1572526a70302c58",
+        "bytes": 25778,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 2,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "7976f0d73d719602541e610bd329fea6650c701c8429f97cf1013f89efb2c771",
+        "paired": true,
+        "compacted": 0,
+        "last": "user",
+        "evidence": [
+          {
+            "i": 1,
+            "role": "user",
+            "chars": 657,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 6916,
+        "cache": 0,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254941758,
+        "event": "sent",
+        "id": "3adbc3b7bb54a0790e4c7796e2863945b6a4a9ec358d14c8264542dfd6628dd0",
+        "bytes": 31119,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 5,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 4,
+            "role": "tool",
+            "chars": 4389,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2835,
+        "cache": 6144,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254947995,
+        "event": "sent",
+        "id": "ba52802f0162e28dd2d4db5db45e7ad55e1ee4140001958dc484cd5487f91fb5",
+        "bytes": 36095,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 8,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 7,
+            "role": "tool",
+            "chars": 3538,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2104,
+        "cache": 8192,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254957684,
+        "event": "sent",
+        "id": "63377afeb4f6f8c12c3c152313ea6d6da6b2759d1ca3bf45832f4ecbf82d0377",
+        "bytes": 45834,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 11,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 10,
+            "role": "tool",
+            "chars": 7037,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 5398,
+        "cache": 8192,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254982521,
+        "event": "sent",
+        "id": "288bdb2366bb828053ae69baa8202a2f06ed12f2b3763a0fdb4836a467b5b087",
+        "bytes": 50717,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 13,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 12,
+            "role": "tool",
+            "chars": 2567,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2549,
+        "cache": 12288,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254985173,
+        "event": "sent",
+        "id": "cf6dce31d3e5f5f98048a449fdb979f9958ea808e5fa86061da621e8049c74cd",
+        "bytes": 53461,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 15,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 14,
+            "role": "tool",
+            "chars": 2593,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1039,
+        "cache": 14464,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254987151,
+        "event": "sent",
+        "id": "251d8fc4abb4e5ddab78b0bd27beac8f74a790662583274aca3832a84180fb01",
+        "bytes": 55664,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 17,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 16,
+            "role": "tool",
+            "chars": 2184,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 958,
+        "cache": 15104,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254994675,
+        "event": "sent",
+        "id": "96d01ff109652a550424172233fa605ceb92b7f225c070e79724dd3777b11eb7",
+        "bytes": 59390,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 19,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 18,
+            "role": "tool",
+            "chars": 1060,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2833,
+        "cache": 14336,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255005032,
+        "event": "sent",
+        "id": "f98c01383f92df6183195aa0c83b09ddd21a90fb03fdec25c6b9a658c8686b13",
+        "bytes": 66395,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 21,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 20,
+            "role": "tool",
+            "chars": 3970,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测",
+              "0.12"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 3331,
+        "cache": 16384,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255021657,
+        "event": "sent",
+        "id": "878aa06b36e09590c4e75b6479bf9d22887109fd74e9708f9b3be3d911513646",
+        "bytes": 76360,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 23,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 22,
+            "role": "tool",
+            "chars": 1853,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测",
+              "0.12"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2981,
+        "cache": 19328,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255036649,
+        "event": "sent",
+        "id": "38ae95095eade5611e6e8c47eee19125050cabb6b212a0b4eac151002e1b5799",
+        "bytes": 85689,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 25,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 24,
+            "role": "tool",
+            "chars": 946,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2653,
+        "cache": 21888,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255046094,
+        "event": "sent",
+        "id": "767f16fe461e8b85bec93fd127992b8ec1efc0217e565c5b89ff3bbc83e1bfa8",
+        "bytes": 94747,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 27,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 26,
+            "role": "tool",
+            "chars": 1585,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2591,
+        "cache": 24192,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255048151,
+        "event": "sent",
+        "id": "a38df4e73e85c0ec2be24b1c290cf38f6ef4c566f02fcaf64b522066d584ed30",
+        "bytes": 96017,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 29,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 28,
+            "role": "tool",
+            "chars": 1837,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1029,
+        "cache": 26112,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255055519,
+        "event": "sent",
+        "id": "4cd91388acb55561aeb34e44e23cc4855be2135bdf734561bf3cb3214ff5783d",
+        "bytes": 100408,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 31,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 30,
+            "role": "tool",
+            "chars": 1633,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1736,
+        "cache": 26496,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255067037,
+        "event": "sent",
+        "id": "0c46924c3057d4cf5272068db1e0a5d8814b87d144e3716cff6ba1d59be3aa4b",
+        "bytes": 106466,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 33,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 32,
+            "role": "tool",
+            "chars": 1923,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2267,
+        "cache": 27520,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255072919,
+        "event": "sent",
+        "id": "c637f6c5cd981d56f742a784016bcc4bbe129679e60d1283d6c0c21a0ea4af61",
+        "bytes": 110457,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 35,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 34,
+            "role": "tool",
+            "chars": 1759,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1611,
+        "cache": 29184,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "3c5ceb61",
+    "packets": [
+      {
+        "time": 1798254937921,
+        "event": "sent",
+        "id": "cd801224f3820dadcd73e452e993df6d5561e40e6a9208232137aea93044a687",
+        "bytes": 25757,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 2,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "c7567b44e71d194ceadf144fdd9680161166e94416ff5790695157748802e3d7",
+        "paired": true,
+        "compacted": 0,
+        "last": "user",
+        "evidence": [
+          {
+            "i": 1,
+            "role": "user",
+            "chars": 630,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 6908,
+        "cache": 0,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254942838,
+        "event": "sent",
+        "id": "32c9634b95ab61fe739076342ac1de31957347df028501e29b66a08afff18f1f",
+        "bytes": 42549,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 5,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 4,
+            "role": "tool",
+            "chars": 1907,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 5575,
+        "cache": 6144,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254949325,
+        "event": "sent",
+        "id": "f6cb1c18c83279370abcd066116132be023169380c759cf993faa147b59b1081",
+        "bytes": 45518,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 7,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 6,
+            "role": "tool",
+            "chars": 1785,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1649,
+        "cache": 10880,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254954664,
+        "event": "sent",
+        "id": "bed919f9066d50c33c765651dbf0f67d8d9d88785f55b20acee9777698c42656",
+        "bytes": 60373,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 11,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 10,
+            "role": "tool",
+            "chars": 7539,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 4703,
+        "cache": 11648,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254966566,
+        "event": "sent",
+        "id": "d288aa6ddeda45127990c9fbe9dac6faa7c545919ead6ce9f1c3decdef73d1e3",
+        "bytes": 67156,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 13,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 12,
+            "role": "tool",
+            "chars": 2281,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 3744,
+        "cache": 14336,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254968441,
+        "event": "sent",
+        "id": "b4480986dcbee12f9ed22a8a62a8e8b5cf380382ed9f5bf15c7ba2d3fd189a17",
+        "bytes": 68876,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 15,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 14,
+            "role": "tool",
+            "chars": 2551,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2167,
+        "cache": 16384,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254970900,
+        "event": "sent",
+        "id": "d6f21d89a6e10c4785ccbc9f5f6c3bb9c39566494e8e1fdf2669b18062a0e6e4",
+        "bytes": 71292,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 18,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 17,
+            "role": "tool",
+            "chars": 2687,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1864,
+        "cache": 17408,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254976531,
+        "event": "sent",
+        "id": "6fb0870fe9d4b43f8b16a9366d0be4ce6337cf6ebe922d3947a8ec763deaf080",
+        "bytes": 73799,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 20,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 19,
+            "role": "tool",
+            "chars": 2294,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 3503,
+        "cache": 16384,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "A2",
+    "packets": [
+      {
+        "time": 1798254895493,
+        "event": "sent",
+        "id": "4e8fb9140206e7519e5e35613629ef6a19a1125deb7ac571034dbe05460542d2",
+        "bytes": 519313,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 9070,
+            "fromEnd": 7109,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 17,
+        "cache": 143744,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254897948,
+        "event": "sent",
+        "id": "32782e5424de69ebeac97da685c36f603944a3f6750982df50598f1771957caf",
+        "bytes": 521569,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 89,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 88,
+            "role": "tool",
+            "chars": 9146,
+            "fromEnd": 7170,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 144362,
+        "cache": 0,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "B1",
+    "packets": [
+      {
+        "time": 1798254853076,
+        "event": "sent",
+        "id": "a2f803c557641587142998249c35bc067786f90a34f3532265ad5aa23ec1ced8",
+        "bytes": 251302,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 27,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 7915,
+            "fromEnd": 422,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 61437,
+        "cache": 6144,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "B2",
+    "packets": [
+      {
+        "time": 1798254895504,
+        "event": "sent",
+        "id": "19da439533fe4373a4cd3b4be47d86fd7f973363e914225a408942c7de4a1893",
+        "bytes": 251302,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 27,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 7915,
+            "fromEnd": 422,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 125,
+        "cache": 67456,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254898571,
+        "event": "sent",
+        "id": "4af5a8b754ba77961d42f066432727fbea106ade5d6425b4ddb4509057453564",
+        "bytes": 253826,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 89,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 27,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 88,
+            "role": "tool",
+            "chars": 7991,
+            "fromEnd": 422,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 68267,
+        "cache": 0,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "C1",
+    "packets": [
+      {
+        "time": 1798254853068,
+        "event": "sent",
+        "id": "c2c7b65344e818a3828cd29fd3107cdd4c2fb19ac48d6a0689f7d582c1396f67",
+        "bytes": 523707,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 11666,
+            "fromEnd": 7109,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "支持变动",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 5609,
+        "cache": 139264,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "C2",
+    "packets": [
+      {
+        "time": 1798254895509,
+        "event": "sent",
+        "id": "82da516998dc0c64e6224d6991e03a88216ef0abb1cd27edb45a29c74e194d8c",
+        "bytes": 523707,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 11666,
+            "fromEnd": 7109,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "支持变动",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 105,
+        "cache": 144768,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254898570,
+        "event": "sent",
+        "id": "2908c0f4b3a3a3b3c38fcacb1618a47653e5affc3274d80b65b72da74877ebd3",
+        "bytes": 526082,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 89,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 88,
+            "role": "tool",
+            "chars": 11775,
+            "fromEnd": 7203,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "支持变动",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853"
+          }
+        ],
+        "status": 200,
+        "input": 145545,
+        "cache": 0,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "D1",
+    "packets": [
+      {
+        "time": 1798254853141,
+        "event": "sent",
+        "id": "d49f3b9ae8814752359a909fec64bb4d3b8b5c0b9dc88d7c5b53b810bff89515",
+        "bytes": 520651,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 10200,
+            "fromEnd": 8842,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "语义绑定",
+              "固定输入",
+              "反转见证",
+              "变量版本",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]",
+            "tail": "语义绑定\\\":[{\\\"计算\\\":\\\"K4\\\",\\\"变量版本\\\":[[\\\"emp\\\",\\\"9ae8d2f5c62facff8c98\\\",\\\"894000\\\",null,null],[\\\"founder_salary_fv\\\",\\\"8ff63c02e6f24e998e41\\\",\\\"207247\\\",null,null],[\\\"mean_exit\\\",\\\"f12238820ab8e6b72e53\\\",\\\"7200000\\\",null,null],[\\\"ev\\\",\\\"779e4a45b4a9f7d2d6e9\\\",\\\"p * mean_exit\\\",null,null],[\\\"total\\\",\\\"f681d4e53266c4133a49\\\",\\\"founder_salary_fv + ev\\\",null,null]],\\\"固定常量\\\":[[\\\"emp\\\",894000],[\\\"founder_salary_fv\\\",207247]],\\\"反转见证\\\":[{\\\"固定输入\\\":{\\\"p\\\":0.08},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[495247,1071247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-398753,177247]},{\\\"固定输入\\\":{\\\"p\\\":0.1},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[567247,1287247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-326753,393247]},{\\\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[747247,1827247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-146753,933247]}],\\\"约束\\\":\\\"仅保持等人数混合均值，未认证现实分布\\\",\\\"关联\\\":[\\\"C5\\\""
+          }
+        ],
+        "status": 200,
+        "input": 4929,
+        "cache": 139264,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254859011,
+        "event": "sent",
+        "id": "5b2a9dcab7ecce0a949fcec6e29e1da333a98dc49b69293a434f9fbad7b7bc23",
+        "bytes": 523806,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 89,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 88,
+            "role": "tool",
+            "chars": 10276,
+            "fromEnd": 8903,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "语义绑定",
+              "固定输入",
+              "反转见证",
+              "变量版本",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]",
+            "tail": "语义绑定\\\":[{\\\"计算\\\":\\\"K4\\\",\\\"变量版本\\\":[[\\\"emp\\\",\\\"9ae8d2f5c62facff8c98\\\",\\\"894000\\\",null,null],[\\\"founder_salary_fv\\\",\\\"8ff63c02e6f24e998e41\\\",\\\"207247\\\",null,null],[\\\"mean_exit\\\",\\\"f12238820ab8e6b72e53\\\",\\\"7200000\\\",null,null],[\\\"ev\\\",\\\"779e4a45b4a9f7d2d6e9\\\",\\\"p * mean_exit\\\",null,null],[\\\"total\\\",\\\"f681d4e53266c4133a49\\\",\\\"founder_salary_fv + ev\\\",null,null]],\\\"固定常量\\\":[[\\\"emp\\\",894000],[\\\"founder_salary_fv\\\",207247]],\\\"反转见证\\\":[{\\\"固定输入\\\":{\\\"p\\\":0.08},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[495247,1071247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-398753,177247]},{\\\"固定输入\\\":{\\\"p\\\":0.1},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[567247,1287247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-326753,393247]},{\\\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[747247,1827247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-146753,933247]}],\\\"约束\\\":\\\"仅保持等人数混合均值，未认证现实分布\\\",\\\"关联\\\":[\\\"C5\\\""
+          }
+        ],
+        "status": 200,
+        "input": 145043,
+        "cache": 0,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "D2",
+    "packets": [
+      {
+        "time": 1798254895542,
+        "event": "sent",
+        "id": "65836acce29edc2afea27996c9b0f2ba2d8f80b17ea857b7a0d25ac1f638419a",
+        "bytes": 520651,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 10200,
+            "fromEnd": 8842,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "语义绑定",
+              "固定输入",
+              "反转见证",
+              "变量版本",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]",
+            "tail": "语义绑定\\\":[{\\\"计算\\\":\\\"K4\\\",\\\"变量版本\\\":[[\\\"emp\\\",\\\"9ae8d2f5c62facff8c98\\\",\\\"894000\\\",null,null],[\\\"founder_salary_fv\\\",\\\"8ff63c02e6f24e998e41\\\",\\\"207247\\\",null,null],[\\\"mean_exit\\\",\\\"f12238820ab8e6b72e53\\\",\\\"7200000\\\",null,null],[\\\"ev\\\",\\\"779e4a45b4a9f7d2d6e9\\\",\\\"p * mean_exit\\\",null,null],[\\\"total\\\",\\\"f681d4e53266c4133a49\\\",\\\"founder_salary_fv + ev\\\",null,null]],\\\"固定常量\\\":[[\\\"emp\\\",894000],[\\\"founder_salary_fv\\\",207247]],\\\"反转见证\\\":[{\\\"固定输入\\\":{\\\"p\\\":0.08},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[495247,1071247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-398753,177247]},{\\\"固定输入\\\":{\\\"p\\\":0.1},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[567247,1287247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-326753,393247]},{\\\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[747247,1827247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-146753,933247]}],\\\"约束\\\":\\\"仅保持等人数混合均值，未认证现实分布\\\",\\\"关联\\\":[\\\"C5\\\""
+          }
+        ],
+        "status": 200,
+        "input": 65,
+        "cache": 144128,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254905736,
+        "event": "sent",
+        "id": "2afd15ce41108bb061d7fee2971e40247d950b85f8606ac225ab5eb83347c098",
+        "bytes": 525332,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 89,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 88,
+            "role": "tool",
+            "chars": 10276,
+            "fromEnd": 8903,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "语义绑定",
+              "固定输入",
+              "反转见证",
+              "变量版本",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]",
+            "tail": "语义绑定\\\":[{\\\"计算\\\":\\\"K4\\\",\\\"变量版本\\\":[[\\\"emp\\\",\\\"9ae8d2f5c62facff8c98\\\",\\\"894000\\\",null,null],[\\\"founder_salary_fv\\\",\\\"8ff63c02e6f24e998e41\\\",\\\"207247\\\",null,null],[\\\"mean_exit\\\",\\\"f12238820ab8e6b72e53\\\",\\\"7200000\\\",null,null],[\\\"ev\\\",\\\"779e4a45b4a9f7d2d6e9\\\",\\\"p * mean_exit\\\",null,null],[\\\"total\\\",\\\"f681d4e53266c4133a49\\\",\\\"founder_salary_fv + ev\\\",null,null]],\\\"固定常量\\\":[[\\\"emp\\\",894000],[\\\"founder_salary_fv\\\",207247]],\\\"反转见证\\\":[{\\\"固定输入\\\":{\\\"p\\\":0.08},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[495247,1071247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-398753,177247]},{\\\"固定输入\\\":{\\\"p\\\":0.1},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[567247,1287247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-326753,393247]},{\\\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[747247,1827247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-146753,933247]}],\\\"约束\\\":\\\"仅保持等人数混合均值，未认证现实分布\\\",\\\"关联\\\":[\\\"C5\\\""
+          }
+        ],
+        "status": 200,
+        "input": 144087,
+        "cache": 1408,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "E1",
+    "packets": [
+      {
+        "time": 1798254853119,
+        "event": "sent",
+        "id": "6e6ff84c17350e2375143d7a3e89f749d40e694a11723edbe888786e27e605c4",
+        "bytes": 261634,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 28,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 11641,
+            "fromEnd": 4148,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "支持变动",
+              "语义绑定",
+              "固定输入",
+              "反转见证",
+              "变量版本",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853",
+            "tail": "语义绑定\\\":[{\\\"计算\\\":\\\"K4\\\",\\\"变量版本\\\":[[\\\"emp\\\",\\\"9ae8d2f5c62facff8c98\\\",\\\"894000\\\",null,null],[\\\"founder_salary_fv\\\",\\\"8ff63c02e6f24e998e41\\\",\\\"207247\\\",null,null],[\\\"mean_exit\\\",\\\"f12238820ab8e6b72e53\\\",\\\"7200000\\\",null,null],[\\\"ev\\\",\\\"779e4a45b4a9f7d2d6e9\\\",\\\"p * mean_exit\\\",null,null],[\\\"total\\\",\\\"f681d4e53266c4133a49\\\",\\\"founder_salary_fv + ev\\\",null,null]],\\\"固定常量\\\":[[\\\"emp\\\",894000],[\\\"founder_salary_fv\\\",207247]],\\\"反转见证\\\":[{\\\"固定输入\\\":{\\\"p\\\":0.08},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[495247,1071247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-398753,177247]},{\\\"固定输入\\\":{\\\"p\\\":0.1},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[567247,1287247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-326753,393247]},{\\\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[747247,1827247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-146753,933247]}],\\\"约束\\\":\\\"仅保持等人数混合均值，未认证现实分布\\\",\\\"关联\\\":[\\\"C5\\\""
+          }
+        ],
+        "status": 200,
+        "input": 64105,
+        "cache": 6144,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "7b3694e8",
+    "packets": [
+      {
+        "time": 1798254937940,
+        "event": "sent",
+        "id": "af1a1faae896fb40fb7f4b74904ef0a04a435609bd08f9fabdb1a853f8e68961",
+        "bytes": 25765,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 2,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "c46121fd0edb14c2e79bd651140280bcbf1594fff40e83e304e7021c72fd98d2",
+        "paired": true,
+        "compacted": 0,
+        "last": "user",
+        "evidence": [
+          {
+            "i": 1,
+            "role": "user",
+            "chars": 643,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 6914,
+        "cache": 0,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254969186,
+        "event": "sent",
+        "id": "50544570e1d15f1febf2bea9b1e0460ee4cc7a720a19164d19c5d75b269105db",
+        "bytes": 29613,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 4,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 3,
+            "role": "tool",
+            "chars": 1304,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2257,
+        "cache": 6144,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254975993,
+        "event": "sent",
+        "id": "17d4815d8fa1b56fdf304b2f7a4920c144885e36794156e3c60d36ed13b67265",
+        "bytes": 37386,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 7,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 6,
+            "role": "tool",
+            "chars": 5297,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 4336,
+        "cache": 6144,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254986442,
+        "event": "sent",
+        "id": "89c26c351d2361e22a200da46a30425071ee19582514c173584be9f300f9c76f",
+        "bytes": 41778,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 10,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 9,
+            "role": "tool",
+            "chars": 941,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 3667,
+        "cache": 8192,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254992538,
+        "event": "sent",
+        "id": "4c9770a8a33ae86f34ad7fc1f58fc81e6483446e921be2c40945d2254b3d3b5a",
+        "bytes": 47397,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 12,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 11,
+            "role": "tool",
+            "chars": 2063,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测",
+              "支持变动"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 3143,
+        "cache": 10240,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254994648,
+        "event": "sent",
+        "id": "37cd8687a741b3d3a540d3cdd22228828d488646bdd8367d55c07b01d7402e57",
+        "bytes": 50003,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 15,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 14,
+            "role": "tool",
+            "chars": 2362,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测",
+              "支持变动"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1977,
+        "cache": 12288,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254997480,
+        "event": "sent",
+        "id": "0916f8fbe200ddf885fa427238ea5ba1a07f6a0e60c41ebbf03b664790ff1ea8",
+        "bytes": 50295,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 17,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "ab43c3e33c287abe84a0c2401325da9e273966c44b524776d46dc4fd745a1ef4",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 16,
+            "role": "tool",
+            "chars": 1168,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1976,
+        "cache": 12288,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "01c681fe",
+    "packets": [
+      {
+        "time": 1798254937920,
+        "event": "sent",
+        "id": "89ca72513e4e301e831a94fa8c0ff2fe395336f2ffa96c94630267c62aff3c91",
+        "bytes": 25778,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 2,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "762e742d2285a16a546579d978b8a2574c6ac1c4413206a993bcdb6d02021da1",
+        "paired": true,
+        "compacted": 0,
+        "last": "user",
+        "evidence": [
+          {
+            "i": 1,
+            "role": "user",
+            "chars": 657,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 6913,
+        "cache": 0,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254946570,
+        "event": "sent",
+        "id": "1d5b030f416a7c202adb82ccb6cfb130b25edd2efee1e811adcbe7ae770e907a",
+        "bytes": 31261,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 4,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 3,
+            "role": "tool",
+            "chars": 2465,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2794,
+        "cache": 6144,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254959510,
+        "event": "sent",
+        "id": "82b7be8d12356d64bfe94b37213705d18ec83580d591fe9a3032063e30270fdf",
+        "bytes": 36794,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 6,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 5,
+            "role": "tool",
+            "chars": 902,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2270,
+        "cache": 8192,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254972546,
+        "event": "sent",
+        "id": "7c474e996b04fbcc1d8a46f48e794d7552fe77f01697fc6c2f581759339e7a1c",
+        "bytes": 43934,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 8,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 7,
+            "role": "tool",
+            "chars": 900,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 4293,
+        "cache": 8192,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254986696,
+        "event": "sent",
+        "id": "22e06f191a3e7909989abdd36197ce12473d945bc091afc4aa14ea9b2d1e839b",
+        "bytes": 48229,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 10,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 9,
+            "role": "tool",
+            "chars": 920,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1685,
+        "cache": 12160,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254998417,
+        "event": "sent",
+        "id": "d066c1a18f6d5398dee3bdec04c0567bb2a30d77090d94df5a157d99e5a4b6ef",
+        "bytes": 58279,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 12,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 11,
+            "role": "tool",
+            "chars": 5331,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测",
+              "0.12"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 4296,
+        "cache": 13440,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255003239,
+        "event": "sent",
+        "id": "f67e7cbef79d5f4e194476b4d56826c89b0ea7ffb946e5b6fac9b17cac22d2be",
+        "bytes": 61894,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 14,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 13,
+            "role": "tool",
+            "chars": 3647,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2271,
+        "cache": 16384,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255039101,
+        "event": "sent",
+        "id": "e01df969b5a6c0856047af7b674568cc743b3a4785f237ed65b831a35f24494e",
+        "bytes": 87901,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 16,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 15,
+            "role": "tool",
+            "chars": 3970,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测",
+              "支持变动"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 7680,
+        "cache": 17408,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255041190,
+        "event": "sent",
+        "id": "2f579522c8fc9a1c7adbb6e9053bba5195b7f7da7b51593c2bf34ef335235bc9",
+        "bytes": 88876,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 18,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 17,
+            "role": "tool",
+            "chars": 4053,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测",
+              "支持变动"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 1944,
+        "cache": 23424,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255044230,
+        "event": "sent",
+        "id": "d591affc9720ba9c28bd341f3127980ae9c987d473a1235f7926bad18d74316d",
+        "bytes": 86844,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 20,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "1863f123c4245a5670cef9d7ba3539c9d35ca0e915dd5bb45d677f26e9b4d4b5",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 19,
+            "role": "tool",
+            "chars": 1496,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2200,
+        "cache": 22528,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "f9220551",
+    "packets": [
+      {
+        "time": 1798254937933,
+        "event": "sent",
+        "id": "24a420f37a70bd0ef869d2a0237c4716471944c12793bd6f594366bc9c152cf5",
+        "bytes": 25757,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 2,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "664cf7afa1013ad5f011cb719b6d5f16e44952ac68fb4ec741639a9032912524",
+        "paired": true,
+        "compacted": 0,
+        "last": "user",
+        "evidence": [
+          {
+            "i": 1,
+            "role": "user",
+            "chars": 630,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 6907,
+        "cache": 0,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254947043,
+        "event": "sent",
+        "id": "785fa02111f4a65be2c81511058cfaaa93809e6e4d41327140b0661c0c1c45cd",
+        "bytes": 43044,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 5,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 4,
+            "role": "tool",
+            "chars": 7019,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 5099,
+        "cache": 6144,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254954216,
+        "event": "sent",
+        "id": "d7810fe6632a57ea53409593c6007502a0771e64f495f24acc242e3c2dcad13f",
+        "bytes": 51629,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 8,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 7,
+            "role": "tool",
+            "chars": 2002,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 3672,
+        "cache": 10240,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254972366,
+        "event": "sent",
+        "id": "2fb0c89af4c62eb8f9ed87de43e214c25591bfdcedcfa5f60e618791f13220b3",
+        "bytes": 60602,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 10,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 9,
+            "role": "tool",
+            "chars": 2130,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 3867,
+        "cache": 12288,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254991703,
+        "event": "sent",
+        "id": "23a5b126968adbb63ea94dc9b376e1ad476972256a4770d58cac3fd67870c103",
+        "bytes": 75467,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 12,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 11,
+            "role": "tool",
+            "chars": 4499,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测",
+              "支持变动"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 5808,
+        "cache": 14336,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254993524,
+        "event": "sent",
+        "id": "071348349a1739716c08958a4cf6f77fb761b36016ebfb1eb17c323f0e1a5ce6",
+        "bytes": 77324,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 14,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 13,
+            "role": "tool",
+            "chars": 5290,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测",
+              "支持变动"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 4384,
+        "cache": 16384,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255002885,
+        "event": "sent",
+        "id": "6d6c35557f285881bbbff8953fd6e9d63d028c1dca502cce46d98d185c124dc8",
+        "bytes": 80307,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 16,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 15,
+            "role": "tool",
+            "chars": 2816,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 3028,
+        "cache": 18432,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798255006610,
+        "event": "sent",
+        "id": "f283cdf1133ab0adea9a7bfa682bded035ed8ada0490f66b07dfc59bcba5ca25",
+        "bytes": 83520,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 18,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "643e9bd814ce383b5c1e15504462b6feb5632f3a01f817da583a2997dcd2f900",
+        "paired": true,
+        "compacted": 0,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 17,
+            "role": "tool",
+            "chars": 3865,
+            "fromEnd": null,
+            "markers": [
+              "工作区观测"
+            ],
+            "fragment": null
+          }
+        ],
+        "status": 200,
+        "input": 2340,
+        "cache": 20224,
+        "stop": "stop"
+      }
+    ]
+  },
+  {
+    "label": "E2",
+    "packets": [
+      {
+        "time": 1798254895585,
+        "event": "sent",
+        "id": "9d78a2062cef12ead150fd0f11f5e6e8a5ca810693f2588b715d18e3422530db",
+        "bytes": 261634,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 87,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 28,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 86,
+            "role": "tool",
+            "chars": 11641,
+            "fromEnd": 4148,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "支持变动",
+              "语义绑定",
+              "固定输入",
+              "反转见证",
+              "变量版本",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853",
+            "tail": "语义绑定\\\":[{\\\"计算\\\":\\\"K4\\\",\\\"变量版本\\\":[[\\\"emp\\\",\\\"9ae8d2f5c62facff8c98\\\",\\\"894000\\\",null,null],[\\\"founder_salary_fv\\\",\\\"8ff63c02e6f24e998e41\\\",\\\"207247\\\",null,null],[\\\"mean_exit\\\",\\\"f12238820ab8e6b72e53\\\",\\\"7200000\\\",null,null],[\\\"ev\\\",\\\"779e4a45b4a9f7d2d6e9\\\",\\\"p * mean_exit\\\",null,null],[\\\"total\\\",\\\"f681d4e53266c4133a49\\\",\\\"founder_salary_fv + ev\\\",null,null]],\\\"固定常量\\\":[[\\\"emp\\\",894000],[\\\"founder_salary_fv\\\",207247]],\\\"反转见证\\\":[{\\\"固定输入\\\":{\\\"p\\\":0.08},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[495247,1071247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-398753,177247]},{\\\"固定输入\\\":{\\\"p\\\":0.1},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[567247,1287247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-326753,393247]},{\\\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[747247,1827247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-146753,933247]}],\\\"约束\\\":\\\"仅保持等人数混合均值，未认证现实分布\\\",\\\"关联\\\":[\\\"C5\\\""
+          }
+        ],
+        "status": 200,
+        "input": 105,
+        "cache": 70144,
+        "stop": "toolUse"
+      },
+      {
+        "time": 1798254898971,
+        "event": "sent",
+        "id": "2c8c7296c5a76612befd0d7581af6a03a9fbfaa84a0d2537b8594b18532ee591",
+        "bytes": 258784,
+        "model": "deepseek-v4.1-flash-economy",
+        "count": 89,
+        "systemHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "userHash": "242668bcb8d9b71fef0bb8d549b13a99fd142115ad3668bad78c63e8cae44f8f",
+        "paired": true,
+        "compacted": 29,
+        "last": "tool",
+        "evidence": [
+          {
+            "i": 88,
+            "role": "tool",
+            "chars": 11750,
+            "fromEnd": 4148,
+            "markers": [
+              "工作区观测",
+              "决策对照",
+              "7200000",
+              "3600000",
+              "10800000",
+              "639247",
+              "1503247",
+              "894000",
+              "0.294853",
+              "C16",
+              "支持变动",
+              "语义绑定",
+              "固定输入",
+              "反转见证",
+              "变量版本",
+              "mean_exit",
+              "目标对象权重",
+              "0.12"
+            ],
+            "fragment": "382361111111114},{\\\"行\\\":6,\\\"首列\\\":0.12,\\\"比较基准\\\":[\\\"emp\\\",894000],\\\"基准差额\\\":177247,\\\"两组输出\\\":[639247,1503247],\\\"两组差额\\\":[-254753,609247],\\\"两组共同优胜项\\\":[],\\\"最大机会损失\\\":{\\\"output\\\":254753,\\\"reference\\\":609247},\\\"第二组权重打平点\\\":0.294853",
+            "tail": "语义绑定\\\":[{\\\"计算\\\":\\\"K4\\\",\\\"变量版本\\\":[[\\\"emp\\\",\\\"9ae8d2f5c62facff8c98\\\",\\\"894000\\\",null,null],[\\\"founder_salary_fv\\\",\\\"8ff63c02e6f24e998e41\\\",\\\"207247\\\",null,null],[\\\"mean_exit\\\",\\\"f12238820ab8e6b72e53\\\",\\\"7200000\\\",null,null],[\\\"ev\\\",\\\"779e4a45b4a9f7d2d6e9\\\",\\\"p * mean_exit\\\",null,null],[\\\"total\\\",\\\"f681d4e53266c4133a49\\\",\\\"founder_salary_fv + ev\\\",null,null]],\\\"固定常量\\\":[[\\\"emp\\\",894000],[\\\"founder_salary_fv\\\",207247]],\\\"反转见证\\\":[{\\\"固定输入\\\":{\\\"p\\\":0.08},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[495247,1071247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-398753,177247]},{\\\"固定输入\\\":{\\\"p\\\":0.1},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[567247,1287247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-326753,393247]},{\\\"固定输入\\\":{\\\"p\\\":0.12},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[639247,1503247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-254753,609247]},{\\\"固定输入\\\":{\\\"p\\\":0.15},\\\"变化输入\\\":{\\\"mean_exit\\\":[3600000,10800000]},\\\"输出\\\":\\\"total\\\",\\\"取值\\\":[747247,1827247],\\\"比较\\\":[\\\"emp\\\",894000],\\\"差额\\\":[-146753,933247]}],\\\"约束\\\":\\\"仅保持等人数混合均值，未认证现实分布\\\",\\\"关联\\\":[\\\"C5\\\""
+          }
+        ],
+        "status": 200,
+        "input": 69706,
+        "cache": 0,
+        "stop": "stop"
+      }
+    ]
+  }
+]

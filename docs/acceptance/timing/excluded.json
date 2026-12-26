@@ -1,0 +1,107 @@
+[
+ {
+  "tag": "AD2",
+  "case": "air",
+  "reason": "429: ",
+  "left": null,
+  "calls": 4
+ },
+ {
+  "tag": "AD2",
+  "case": "cars",
+  "reason": "429: ",
+  "left": null,
+  "calls": 0
+ },
+ {
+  "tag": "AD2",
+  "case": "ships",
+  "reason": "429: ",
+  "left": null,
+  "calls": 4
+ },
+ {
+  "tag": "AD3",
+  "case": "119",
+  "reason": "429: ",
+  "left": 2691382,
+  "calls": 0
+ },
+ {
+  "tag": "AD3",
+  "case": "fresh",
+  "reason": "429: ",
+  "left": null,
+  "calls": 1
+ },
+ {
+  "tag": "AD5",
+  "case": "61",
+  "reason": "反证研究 · 429: ",
+  "left": 3404243,
+  "calls": 0
+ },
+ {
+  "tag": "AD6",
+  "case": "61",
+  "reason": "429: ",
+  "left": 3404243,
+  "calls": 0
+ },
+ {
+  "tag": "AD7",
+  "case": "102",
+  "reason": "429: ",
+  "left": 2785525,
+  "calls": 3
+ },
+ {
+  "tag": "ED2",
+  "case": "air",
+  "reason": "429: ",
+  "left": null,
+  "calls": 1
+ },
+ {
+  "tag": "ED2",
+  "case": "cars",
+  "reason": "429: ",
+  "left": null,
+  "calls": 0
+ },
+ {
+  "tag": "ED3",
+  "case": "117",
+  "reason": "429: ",
+  "left": 2733559,
+  "calls": 0
+ },
+ {
+  "tag": "ED3",
+  "case": "fresh",
+  "reason": "429: ",
+  "left": null,
+  "calls": 0
+ },
+ {
+  "tag": "ED5",
+  "case": "61",
+  "reason": "429: ",
+  "left": 3404243,
+  "calls": 0
+ },
+ {
+  "tag": "ED6",
+  "case": "61",
+  "reason": "429: ",
+  "left": 3404243,
+  "calls": 0
+ },
+ {
+  "tag": "ED7",
+  "case": "102",
+  "reason": "429: ",
+  "left": 2785525,
+  "calls": 0
+ }
+]

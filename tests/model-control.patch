@@ -1,0 +1,592 @@
+--- a/server/bridge.ts
++++ b/server/bridge.ts
+@@ -25,7 +25,6 @@
+       scope: Type.Optional(
+         Type.Union(Object.keys(scopes).map((s) => Type.Literal(s))),
+       ),
+-      leaf: Type.Optional(Type.String()),
+       background: Type.Optional(Type.Boolean()),
+       waitFor: Type.Optional(Type.String()),
+       task: Type.Optional(Type.String()),
+--- a/server/delegation.js
++++ b/server/delegation.js
+@@ -4,7 +4,6 @@
+ 
+ import fs from "node:fs";
+ export const scopes = {
+-  history: "历史分叉（leaf 为工作区断点 ID）",
+   independent: "独立研究",
+   questions: "独立提出问题",
+   task: "局部委派",
+@@ -38,10 +37,6 @@
+   let question = task?.trim(),
+     context = "";
+   switch (scope) {
+-    case "history":
+-      question = parent.question;
+-      context = parent.context;
+-      break;
+     case "independent":
+       question = original;
+       break;
+--- a/server/engine.js
++++ b/server/engine.js
+@@ -6,15 +6,6 @@
+   replay,
+   files,
+ } from "./workspace.js";
+-import {
+-  recordPoint,
+-  forkFiles,
+-  stress,
+-  environment,
+-  compareModels,
+-  modelView,
+-  difference,
+-} from "./models.js";
+ import { cognition, observation } from "./observations.js";
+ import { probe } from "./probes.js";
+ import { reviewCase, prepareCases } from "./experience.js";
+@@ -116,67 +107,6 @@
+     }
+     return incoming;
+   }
+-  const peers = (t) =>
+-    (t.children || []).map((id) => tasks.get(id)).filter(Boolean);
+-  async function rerun(t, b, signal) {
+-    const ids = String(b.id).split(":");
+-    let source = ids.length === 1 ? t : peers(t).find((c) => c.id === ids[0]);
+-    let ref = ids.at(-1);
+-    if (ids[0] === "case") {
+-      const permitted = t.caseIndex?.find((x) => x.replay === b.id);
+-      source = permitted && tasks.get(permitted.task);
+-      const item = source?.cases?.find((x) => x.experiment?.replay === b.id);
+-      if (!item || !t.useCases || t.host) throw Error("无权复算该案例");
+-      ref = item.ref;
+-    }
+-    const original = source?.calculations.find((c) => c.id === ref);
+-    if (!original) throw Error("实验不存在");
+-    const result = await replay(
+-      path(source, "work"),
+-      source,
+-      original.id,
+-      b.params,
+-      { command: b.command, files: b.files, signal, transient: true },
+-    );
+-    result.id = b.id;
+-    signal?.throwIfAborted();
+-    if (!result.error) result.diff = difference(original.output, result.output);
+-    (t.replays ??= []).push(result);
+-    add(t, "重算 " + b.id, result.output, { error: !!result.error });
+-    save(t);
+-    return result;
+-  }
+-  function parallel(t) {
+-    const id = randomUUID();
+-    const child = spawn(
+-      {
+-        ...assignment(t, { scope: "independent" }),
+-        question: t.question,
+-        context: [t.context, ...t.inputs.map((i) => i.detail)]
+-          .filter(Boolean)
+-          .join("\n"),
+-      },
+-      {
+-        host: t.id,
+-        adaptive: true,
+-        scope: "independent",
+-        role: "独立探索",
+-        compute: t.compute,
+-        parallelPeer: true,
+-      },
+-      true,
+-      id,
+-    );
+-    child.left = remaining(t);
+-    for (const file of t.datasetNames || []) {
+-      if (/^datasets\/[\p{L}0-9_. -]+\.(json|csv|tsv)$/u.test(file))
+-        copyFileSync(path(t, "work/" + file), path(child, "work/" + file));
+-    }
+-    t.children.push(id);
+-    add(t, "独立探索", child.selection || "Pi", { child: id });
+-    save(t);
+-    run(child, "start");
+-  }
+   function stop(t, state, detail) {
+     const handle = runs.get(t.id);
+     runs.delete(t.id);
+@@ -216,16 +146,6 @@
+       const parent = tasks.get(t.host),
+         live = runs.get(t.host);
+       if (!live) return;
+-      if (t.parallelPeer) {
+-        importOriginals(t, parent);
+-        add(parent, "独立探索 · " + state, t.report || t.error || detail, {
+-          child: t.id,
+-        });
+-        if (t.report)
+-          writeFileSync(path(parent, "work/notes/" + t.id + ".md"), t.report);
+-        save(parent);
+-        return;
+-      }
+       if (state === "故障") {
+         parent.error = t.role + " · " + (t.error || detail);
+         parent.quota = t.quota;
+@@ -389,7 +309,7 @@
+     t.error = "";
+     t.quota = false;
+     clock(t);
+-    if (t.adaptive && !t.originLeaf) prepareCases(path(t, "work"), t, tasks);
++    if (t.adaptive) prepareCases(path(t, "work"), t, tasks);
+     const token = {
+       controller: new AbortController(),
+       waiters: new Map(),
+@@ -417,56 +337,18 @@
+       try {
+         const b = JSON.parse(e.placeholder);
+         if (t.adaptive && b.action === "observe") {
+-          const work = path(t, "work");
+-          if (
+-            !t.host &&
+-            !closing &&
+-            b.leaf &&
+-            recordPoint(work, t, b.leaf, b.tool || "question")
+-          )
+-            save(t);
+-          if (!closing && t.diagnostics !== false && t.compute && !t.host) {
+-            for (const c of t.calculations.slice(-4)) {
+-              if (
+-                (t.stress || []).some((s) => s.id === c.id) ||
+-                token.checked?.has(c.id)
+-              )
+-                continue;
+-              (token.checked ??= new Set()).add(c.id);
+-              const job = stress(work, t, c, token.controller.signal)
+-                .then((x) => {
+-                  if (x && live()) {
+-                    (t.stress ??= []).push(x);
+-                    save(t);
+-                  }
+-                })
+-                .finally(() => token.pending.delete(job));
+-              token.pending.add(job);
+-            }
+-          }
+           await Promise.allSettled([...token.pending]);
+           if (!live()) return;
+           const state = knowledge(t);
+           const o = observation(t, state);
+-          const env = environment(t, peers(t));
+-          if (!o && !Object.keys(env).length) return reply({});
+-          if (o && t.observations?.at(-1)?.hash !== o.hash) {
++          if (!o) return reply({});
++          if (t.observations?.at(-1)?.hash !== o.hash) {
+             (t.observations ??= []).push(o);
+             save(t);
+           }
+-          if (env.分支观测 || env.隔离复算) {
+-            const log = (t.modelObservations ??= []);
+-            const data = JSON.stringify([env.分支观测, env.隔离复算]);
+-            if (log.at(-1)?.data !== data) {
+-              log.push({ time: Date.now(), data });
+-              save(t);
+-            }
+-          }
+-          return reply({ data: { ...o?.data, 变化: o?.delta, ...env } });
++          return reply({ data: { ...o.data, 变化: o.delta } });
+         }
+         if (!t.adaptive || closing) throw Error("会话已关闭");
+-        if (b.action === "replay")
+-          return reply(await rerun(t, b, token.controller.signal));
+         if (b.action === "wait") {
+           const child = tasks.get(b.id);
+           if (!child?.background || child.host !== t.id)
+@@ -550,8 +432,7 @@
+           true,
+           b.id,
+         );
+-        if (b.scope === "history") forkFiles(root, t, child, b.leaf);
+-        else prepareChild(root, t, child, b);
++        prepareChild(root, t, child, b);
+         t.children.push(child.id);
+         t.nodes.push({
+           id: "Q" + t.children.length,
+@@ -566,7 +447,7 @@
+         });
+         add(t, "发起" + child.role, child.question, { child: child.id });
+         save(t);
+-        run(child, child.originLeaf ? "native" : "start");
++        run(child, "start");
+         if (child.background)
+           reply({
+             id: child.id,
+@@ -660,7 +541,7 @@
+       if (e.type === "tool_execution_start") {
+         const a = e.args || {};
+         tools.set(e.toolCallId, a);
+-        if (t.adaptive && e.toolName === "compute_bash" && !a.replay) {
++        if (t.adaptive && e.toolName === "compute_bash") {
+           try {
+             snapshots.set(e.toolCallId, {
+               inputs: snapshot(path(t, "work")),
+@@ -726,12 +607,7 @@
+                 ? JSON.stringify(a)
+                 : a.path,
+         });
+-        if (
+-          t.adaptive &&
+-          e.toolName === "compute_bash" &&
+-          a.command &&
+-          !a.replay
+-        ) {
++        if (t.adaptive && e.toolName === "compute_bash" && a.command) {
+           try {
+             const experiment = calculation(
+               path(t, "work"),
+@@ -844,8 +720,6 @@
+         // Keep Pi in the same session. Continue only while the defect count falls.
+         if (
+           t.issues.length &&
+-          !t.parallelPeer &&
+-          !t.originLeaf &&
+           !closing &&
+           remaining(t) > 0 &&
+           (!t.repairCount || t.issues.length < t.repairCount)
+@@ -875,32 +749,12 @@
+       fail,
+       t.selection,
+       {
+-        native: mode === "native",
+         compute: t.compute && !closing,
+         adaptive: t.adaptive,
+         delegate: t.adaptive && !t.host && !closing,
+-        system:
+-          t.host && !t.parallelPeer && !t.originLeaf
+-            ? worker
+-            : t.role === "盲审"
+-              ? reviewer
+-              : undefined,
++        system: t.host ? worker : t.role === "盲审" ? reviewer : undefined,
+       },
+     ));
+-    if (
+-      !t.host &&
+-      t.adaptive &&
+-      !closing &&
+-      t.parallel &&
+-      remaining(t) > 0 &&
+-      !peers(t).some((c) => c.parallelPeer && c.state !== "暂停")
+-    )
+-      parallel(t);
+-    if (mode === "native") {
+-      add(t, "历史分叉", t.originLeaf);
+-      save(t);
+-      return;
+-    }
+     let msg =
+       "研究任务：" +
+       t.question +
+@@ -1012,7 +866,6 @@
+         mode: b.mode || "A",
+         adaptive,
+         peer: b.peer,
+-        parallel: adaptive && b.parallel === true,
+         compute,
+         origin: source?.id,
+       },
+@@ -1104,32 +957,6 @@
+   }
+   function action(t, b) {
+     if (t.host) throw Error("请在主研究页操作");
+-    if (
+-      b.action === "fork" &&
+-      t.adaptive &&
+-      t.state === "研究中" &&
+-      !t.closing
+-    ) {
+-      if (!t.points?.some((p) => p.leaf === b.leaf)) throw Error("没有该断点");
+-      const child = spawn(
+-        assignment(t, { scope: "history", model: b.model }),
+-        {
+-          host: t.id,
+-          adaptive: true,
+-          scope: "history",
+-          role: "历史分叉",
+-          compute: t.compute,
+-          parallelPeer: true,
+-        },
+-        true,
+-      );
+-      forkFiles(root, t, child, b.leaf);
+-      t.children.push(child.id);
+-      add(t, "历史分叉", b.leaf, { child: child.id });
+-      save(t);
+-      run(child, "native");
+-      return;
+-    }
+     if (b.action === "case" && t.adaptive && !active(t)) {
+       reviewCase(t, b);
+       add(
+@@ -1140,7 +967,12 @@
+       save(t);
+       return;
+     }
+-    if (b.action === "replay" && t.adaptive && !active(t)) return rerun(t, b);
++    if (b.action === "replay" && t.adaptive && !active(t))
++      return replay(path(t, "work"), t, b.id, b.params).then((result) => {
++        add(t, "重算 " + b.id, result.output, { error: !!result.error });
++        save(t);
++        return result;
++      });
+     if (
+       b.action === "extend" &&
+       t.children?.length &&
+@@ -1174,8 +1006,6 @@
+         break;
+       case "resume":
+         if (["暂停", "故障"].includes(t.state)) {
+-          if (t.adaptive && b.parallel !== undefined)
+-            t.parallel = b.parallel === true;
+           if (t.adaptive && b.peer !== undefined) t.peer = b.peer;
+           if (b.selection && b.selection !== t.selection) {
+             add(
+@@ -1189,9 +1019,7 @@
+           t.repair = (t.issues || []).join("；") || t.repair;
+           const pending = (t.children || [])
+             .map((id) => tasks.get(id))
+-            .filter(
+-              (x) => x && !x.parallelPeer && ["暂停", "故障"].includes(x.state),
+-            );
++            .filter((x) => x && ["暂停", "故障"].includes(x.state));
+           if (pending.length && !t.closing && remaining(t) > 0) {
+             t.started = Date.now();
+             t.state = "研究中";
+@@ -1269,8 +1097,6 @@
+       artifacts: files(path(t, "work")),
+       graph: status(t),
+       cognition: knowledge(t),
+-      modelView: modelView(t),
+-      comparisons: compareModels(t, peers(t)),
+       sessions: t.children
+         .map((id) => tasks.get(id))
+         .filter(Boolean)
+--- a/server/experience.js
++++ b/server/experience.js
+@@ -34,18 +34,6 @@
+     reviewed: Date.now(),
+     ...Object.fromEntries(fields.map((k) => [k, value(k)])),
+   };
+-  if (b.shareExperiment) {
+-    const calc = t.calculations.find((c) => c.id === ref && !c.error);
+-    if (!calc) throw Error("请选择成功的计算作为依据");
+-    item.experiment = {
+-      replay: b.shareInputs && calc.snapshot ? "case:" + item.id : undefined,
+-      command: calc.command,
+-      output: calc.output,
+-      inputs: calc.inputs,
+-      replays: (t.replays || []).filter((r) => r.id === ref),
+-      variations: t.stress?.find((s) => s.id === ref),
+-    };
+-  }
+   (t.cases ??= []).push(item);
+ }
+ function grams(text) {
+@@ -75,7 +63,6 @@
+         (k) => query.has(k),
+       ).length;
+       t.caseIndex.push({
+-        replay: item.experiment?.replay,
+         title: item.title,
+         path,
+         score,
+--- a/server/guard.ts
++++ b/server/guard.ts
+@@ -1,4 +1,3 @@
+-import { Type } from "typebox";
+ import { register, request } from "./bridge.ts";
+ import { allowed } from "./workspace.js";
+ import { submit, gaps, status } from "./findings.js";
+@@ -12,48 +11,18 @@
+   const adaptive = process.env.PONDER_ADAPTIVE === "1";
+   if (process.env.PONDER_DELEGATE === "1") register(pi);
+   if (process.env.PONDER_COMPUTE === "1") {
+-    const bash = createBashToolDefinition(process.cwd(), {
+-      shellPath: "/bin/bash",
+-      spawnHook: sandbox,
+-      exposeSessionEnvironment: false,
+-    });
+     pi.registerTool({
+-      ...bash,
+-      parameters: Type.Object({
+-        command: Type.Optional(Type.String()),
+-        timeout: Type.Optional(Type.Number()),
+-        replay: Type.Optional(Type.String()),
+-        params: Type.Optional(Type.Record(Type.String(), Type.Number())),
+-        files: Type.Optional(Type.Record(Type.String(), Type.String())),
++      ...createBashToolDefinition(process.cwd(), {
++        shellPath: "/bin/bash",
++        spawnHook: sandbox,
++        exposeSessionEnvironment: false,
+       }),
+-      async execute(id: any, a: any, signal: any, update: any, ctx: any) {
+-        if (!a.replay) {
+-          if (!a.command) throw Error("缺少命令");
+-          return bash.execute(id, a, signal, update, ctx);
+-        }
+-        const value = await request(
+-          ctx,
+-          {
+-            action: "replay",
+-            id: a.replay,
+-            command: a.command,
+-            params: a.params,
+-            files: a.files,
+-          },
+-          signal,
+-        );
+-        return {
+-          content: [{ type: "text", text: JSON.stringify(value) }],
+-          details: { id: a.replay },
+-          isError: !!value.error,
+-        };
+-      },
+       name: "compute_bash",
+       label: "隔离计算",
+       promptGuidelines: [],
+       promptSnippet: "Run isolated Bash or Python computations",
+       description:
+-        "隔离 Bash。可用 python、numpy、scipy、sympy、pandas、duckdb、matplotlib。使用 python - <<'PY' 换行代码换行 PY。当前目录 calc 可读写，上层工作目录只读，无网络。输出可核查结果到 stdout。replay=计算ID、分支ID:计算ID 或案例目录中的 replay 值 使用隔离快照，可覆盖 command、params、files（datasets/ 相对路径到文本）。",
++        "隔离 Bash。可用 python、numpy、scipy、sympy、pandas、duckdb、matplotlib。使用 python - <<'PY' 换行代码换行 PY。当前目录 calc 可读写，上层工作目录只读，无网络。输出可核查结果到 stdout。",
+     });
+   }
+   const clock = () => JSON.parse(fs.readFileSync("../clock.json", "utf8"));
+@@ -66,15 +35,7 @@
+         "。当前时间 " +
+         new Date().toISOString();
+     const snapshot = adaptive
+-      ? await request(ctx, {
+-          action: "observe",
+-          leaf: ctx.sessionManager
+-            .getBranch()
+-            .findLast((entry: any) =>
+-              ["user", "toolResult"].includes(entry.message?.role),
+-            )?.id,
+-          tool: e.messages.at(-1)?.toolName,
+-        }).catch(() => null)
++      ? await request(ctx, { action: "observe" }).catch(() => null)
+       : null;
+     const messages = [...e.messages];
+     // Keep the changing clock at the end so prior turns remain cacheable.
+@@ -105,7 +66,7 @@
+     return { messages };
+   });
+   pi.on("tool_result", async (e: any, ctx: any) => {
+-    if (adaptive && e.toolName === "compute_bash" && !e.input.replay) {
++    if (adaptive && e.toolName === "compute_bash") {
+       const info = await request(ctx, {
+         action: "calculation",
+         call: e.toolCallId,
+--- a/server/main.js
++++ b/server/main.js
+@@ -133,9 +133,6 @@
+           .map(app.view)
+           .map(
+             ({
+-              modelObservations,
+-              points,
+-              stress,
+               observations,
+               probes,
+               cases,
+--- a/server/pi.js
++++ b/server/pi.js
+@@ -1,4 +1,3 @@
+-import { fileURLToPath } from "node:url";
+ import { spawn } from "node:child_process";
+ import { createInterface } from "node:readline";
+ import { homedir } from "node:os";
+@@ -50,23 +49,16 @@
+     "--system-prompt",
+     options.system || (options.adaptive ? autonomous : system),
+   ];
+-  const native = options.native;
+-  if (native)
+-    args.unshift(fileURLToPath(new URL("./continue.mjs", import.meta.url)));
+-  const child = spawn(
+-    native ? process.execPath : process.env.PI_BIN || "pi",
+-    args,
+-    {
+-      cwd,
+-      stdio: "pipe",
+-      env: {
+-        ...process.env,
+-        PONDER_ADAPTIVE: options.adaptive ? "1" : "0",
+-        PONDER_DELEGATE: options.delegate ? "1" : "0",
+-        PONDER_COMPUTE: options.compute ? "1" : "0",
+-      },
++  const child = spawn(process.env.PI_BIN || "pi", args, {
++    cwd,
++    stdio: "pipe",
++    env: {
++      ...process.env,
++      PONDER_ADAPTIVE: options.adaptive ? "1" : "0",
++      PONDER_DELEGATE: options.delegate ? "1" : "0",
++      PONDER_COMPUTE: options.compute ? "1" : "0",
+     },
+-  );
++  });
+   let ready = !selection;
+   const pending = [];
+   let err = "";
+--- a/server/workspace.js
++++ b/server/workspace.js
+@@ -72,7 +72,7 @@
+ export function digest(data) {
+   return createHash("sha256").update(data).digest("hex");
+ }
+-export function snapshot(work, full = false) {
++export function snapshot(work) {
+   const dir = join(dirname(work), "inputs");
+   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+   const names = files(work).map((x) => x.name);
+@@ -82,10 +82,7 @@
+       if (x.isFile() && !x.name.startsWith(".")) names.push("calc/" + x.name);
+     }
+   return names
+-    .filter(
+-      (n) =>
+-        full || (!n.startsWith("calculations/") && !n.startsWith("cases/")),
+-    )
++    .filter((n) => !n.startsWith("calculations/") && !n.startsWith("cases/"))
+     .map((name) => {
+       const bytes = fs.readFileSync(join(work, name)),
+         hash = digest(bytes),
+@@ -198,18 +195,7 @@
+     };
+     if (Object.keys(params).length)
+       fs.writeFileSync(input, JSON.stringify(values));
+-    for (const [name, content] of Object.entries(options.files || {})) {
+-      if (
+-        !/^datasets\/[\p{L}0-9_. -]+\.(csv|json|txt|tsv|jsonl)$/u.test(name) ||
+-        typeof content !== "string"
+-      )
+-        throw Error("替换数据文件无效");
+-      fs.writeFileSync(join(tmp, name), content);
+-    }
+-    const command = options.command ?? c.command;
+-    if (typeof command !== "string" || !command.trim())
+-      throw Error("重算程序无效");
+-    const x = sandbox({ cwd: tmp, command });
++    const x = sandbox({ cwd: tmp, command: c.command });
+     const result = await new Promise((ok, fail) => {
+       const p = spawn("/bin/bash", ["-c", x.command], {
+         ...x,
+@@ -246,8 +232,6 @@
+       id,
+       time: Date.now(),
+       params: values,
+-      command,
+-      files: options.files,
+       changed,
+       ...result,
+       ...(!result.error &&

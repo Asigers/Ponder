@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.ponder/
+.playwright-cli/
+.DS_Store
+.ponder-eval/
+.compute/

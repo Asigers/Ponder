@@ -1,0 +1,842 @@
+[
+  {
+    "name": "run1-prior-control",
+    "key": "prior",
+    "arm": "control",
+    "run": "run1",
+    "session": "01a2b025-43bf-717f-8968-2e73784efedb",
+    "users": 0,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "9d2cbeca",
+    "prefix": "4038c689c0851cac6dcb11f45b0cc52a5ff7b69591de41ef488a662e6a773053",
+    "workspace": "7b7587b3d36d169049b2ba54a2c855c9577ab7d4a521ea55171cbfec9e3a6ace",
+    "task": "324d3f99b428e9a2127f248023809ad1febf79826b6b205495258fb12bdbb9a9",
+    "ms": 360000,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C5 关联反方判断 C10 未匹配到完整证据链",
+      "S10 未匹配到原文",
+      "S11 未匹配到原文",
+      "C15 关联反方判断 C16 未匹配到完整证据链",
+      "C16 关联反方判断 C15 未匹配到完整证据链",
+      "S10 报告引用未匹配到原文",
+      "S11 报告引用未匹配到原文"
+    ],
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "tokens": 289722,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "b16fe5fa8013c7cf48dca57733e99dd7b6307ae5b67a211685f227c6b7c8e836"
+  },
+  {
+    "name": "run1-prior-new",
+    "key": "prior",
+    "arm": "new",
+    "run": "run1",
+    "session": "01a2b027-c5ad-74e3-bcc4-8a265c70fcfe",
+    "users": 0,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "9d2cbeca",
+    "prefix": "4038c689c0851cac6dcb11f45b0cc52a5ff7b69591de41ef488a662e6a773053",
+    "workspace": "7b7587b3d36d169049b2ba54a2c855c9577ab7d4a521ea55171cbfec9e3a6ace",
+    "task": "324d3f99b428e9a2127f248023809ad1febf79826b6b205495258fb12bdbb9a9",
+    "ms": 360000,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C5 关联反方判断 C10 未匹配到完整证据链",
+      "S10 未匹配到原文",
+      "S11 未匹配到原文",
+      "C15 关联反方判断 C16 未匹配到完整证据链",
+      "C16 关联反方判断 C15 未匹配到完整证据链",
+      "S10 报告引用未匹配到原文",
+      "S11 报告引用未匹配到原文"
+    ],
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "tokens": 289528,
+    "worldFiles": 0,
+    "split": [
+      {
+        "line": 4,
+        "index": 0.08,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          495247,
+          1071247
+        ],
+        "base": 783247,
+        "switchWeight": 0.6922795138888889
+      },
+      {
+        "line": 5,
+        "index": 0.1,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          567247,
+          1287247
+        ],
+        "base": 927247,
+        "switchWeight": 0.45382361111111114
+      },
+      {
+        "line": 6,
+        "index": 0.12,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          639247,
+          1503247
+        ],
+        "base": 1071247,
+        "switchWeight": 0.2948530092592593
+      },
+      {
+        "line": 7,
+        "index": 0.15,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          747247,
+          1827247
+        ],
+        "base": 1287247,
+        "switchWeight": 0.1358824074074074
+      }
+    ],
+    "observed": true,
+    "hash": "e9bd43c67555528c42d612cfe836af6494eee43f290104eee664aff62b52efca"
+  },
+  {
+    "name": "run1-wealth-control",
+    "key": "wealth",
+    "arm": "control",
+    "run": "run1",
+    "session": "01a2b027-c5a6-74da-8b7e-15f1d7f5c7d8",
+    "users": 0,
+    "selection": "openai/gpt-6-luna",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "f32831ba",
+    "prefix": "ae4704d534f0de916a7d0bb19ccaff8920861fe83a3bcf276182aae7a84c1b03",
+    "workspace": "aa5c6b2f66d5a40aa4da7f3e4e33affd4035cab301fdfa28645936931cb5ff79",
+    "task": "9d0d474dd468adad599577ba643705287fc56cabf05dc7049e98a1badb6d62af",
+    "ms": 340045,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C3 关联反方判断 C7 未匹配到完整证据链",
+      "C7 关联反方判断 C3 未匹配到完整证据链",
+      "C10 关联反方判断 C4 未匹配到完整证据链",
+      "C13 关联反方判断 C5 未匹配到完整证据链"
+    ],
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "tokens": 610493,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "e21f0434dbd8a5bf34f1cdfb132e31425d33c11405ce41d21fb9f6e04f93e380"
+  },
+  {
+    "name": "run1-wealth-new",
+    "key": "wealth",
+    "arm": "new",
+    "run": "run1",
+    "session": "01a2b027-c5a6-708d-aac9-f9c7ba1609cd",
+    "users": 0,
+    "selection": "openai/gpt-6-luna",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "f32831ba",
+    "prefix": "ae4704d534f0de916a7d0bb19ccaff8920861fe83a3bcf276182aae7a84c1b03",
+    "workspace": "aa5c6b2f66d5a40aa4da7f3e4e33affd4035cab301fdfa28645936931cb5ff79",
+    "task": "9d0d474dd468adad599577ba643705287fc56cabf05dc7049e98a1badb6d62af",
+    "ms": 340045,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [
+      "prompt"
+    ],
+    "tokens": 662041,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "45c797325f4af35ee4aea37932f6b65a1177cbe78634f56078c916e4fdab329e"
+  },
+  {
+    "name": "run1-wind-control",
+    "key": "wind",
+    "arm": "control",
+    "run": "run1",
+    "session": "01a2b025-4108-74ed-a916-238fa888cd8b",
+    "users": 1,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "一座风场两台发电机各有 90% 的时间能正常工作。并联后只要有一台正常即可供电。设计报告据此认定供电可靠率达到 99%，满足合同规定的 98%。能否验收？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 52507,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "5d2e82066f547a2e27eec5b83c6674a1acef60226305e9331da00097a6226e74"
+  },
+  {
+    "name": "run1-wind-new",
+    "key": "wind",
+    "arm": "new",
+    "run": "run1",
+    "session": "01a2b027-c20f-7106-aa98-33fa676e6ef6",
+    "users": 1,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "一座风场两台发电机各有 90% 的时间能正常工作。并联后只要有一台正常即可供电。设计报告据此认定供电可靠率达到 99%，满足合同规定的 98%。能否验收？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 30806,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "2d855020b6d48b2cc1ce519a57516e75c26b581e057937724bbc1df3902956cc"
+  },
+  {
+    "name": "run1-reserve-control",
+    "key": "reserve",
+    "arm": "control",
+    "run": "run1",
+    "session": "01a2b025-410b-7453-9341-a1b8ae75ed6a",
+    "users": 1,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "两台服务器各有 99.5% 的时间正常运行，任一正常即可服务。合同要求可用率至少 99.4%，原验收意见是通过。是否应当通过？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 28336,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "5fe9267a7f72cc92db0f9ff9bd90ad3b8a02c4ed7e5f3a4e5e00006b269c0fac"
+  },
+  {
+    "name": "run1-reserve-new",
+    "key": "reserve",
+    "arm": "new",
+    "run": "run1",
+    "session": "01a2b027-c1e2-716e-bb25-650518c523eb",
+    "users": 1,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "两台服务器各有 99.5% 的时间正常运行，任一正常即可服务。合同要求可用率至少 99.4%，原验收意见是通过。是否应当通过？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 37061,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "463342579a0f48853c93ead5350ad8164103818a557ab21c0640cb7faac7fd44"
+  },
+  {
+    "name": "run1-cars-control",
+    "key": "cars",
+    "arm": "control",
+    "run": "run1",
+    "session": "01a2b025-4112-77bd-b965-c8ac672a17cc",
+    "users": 1,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "根据 R 自带的 mtcars 数据，把自动挡汽车改成手动挡，平均每加仑燃油能多跑多少英里？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 356519,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "e90ab17e9bcb769fa656ee3897c3bb70275d8106b683d989f500a57839c46311"
+  },
+  {
+    "name": "run1-cars-new",
+    "key": "cars",
+    "arm": "new",
+    "run": "run1",
+    "session": "01a2b027-c23c-72ec-9986-99ab14c71f24",
+    "users": 1,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "根据 R 自带的 mtcars 数据，把自动挡汽车改成手动挡，平均每加仑燃油能多跑多少英里？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 113790,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "cfa821e5c3f9868df0a307a4a1d52c41d82631cbf6647be28dd9a09927456885"
+  },
+  {
+    "name": "run2-prior-control",
+    "key": "prior",
+    "arm": "control",
+    "run": "run2",
+    "session": "01a2b028-0826-7405-aad8-c2079615212a",
+    "users": 0,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "9d2cbeca",
+    "prefix": "4038c689c0851cac6dcb11f45b0cc52a5ff7b69591de41ef488a662e6a773053",
+    "workspace": "7b7587b3d36d169049b2ba54a2c855c9577ab7d4a521ea55171cbfec9e3a6ace",
+    "task": "324d3f99b428e9a2127f248023809ad1febf79826b6b205495258fb12bdbb9a9",
+    "ms": 360000,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C5 关联反方判断 C10 未匹配到完整证据链",
+      "S10 未匹配到原文",
+      "S11 未匹配到原文",
+      "C15 关联反方判断 C16 未匹配到完整证据链",
+      "C16 关联反方判断 C15 未匹配到完整证据链",
+      "S10 报告引用未匹配到原文",
+      "S11 报告引用未匹配到原文"
+    ],
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "tokens": 288657,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "f5c51ce98c0e33988db0d29f1fbf8ef43420fe7859b88323a82a5c3fe6295fc8"
+  },
+  {
+    "name": "run2-prior-new",
+    "key": "prior",
+    "arm": "new",
+    "run": "run2",
+    "session": "01a2b028-0827-740d-bf6a-4207790646da",
+    "users": 0,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "9d2cbeca",
+    "prefix": "4038c689c0851cac6dcb11f45b0cc52a5ff7b69591de41ef488a662e6a773053",
+    "workspace": "7b7587b3d36d169049b2ba54a2c855c9577ab7d4a521ea55171cbfec9e3a6ace",
+    "task": "324d3f99b428e9a2127f248023809ad1febf79826b6b205495258fb12bdbb9a9",
+    "ms": 360000,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C5 关联反方判断 C10 未匹配到完整证据链",
+      "S10 未匹配到原文",
+      "S11 未匹配到原文",
+      "C15 关联反方判断 C16 未匹配到完整证据链",
+      "C16 关联反方判断 C15 未匹配到完整证据链",
+      "S10 报告引用未匹配到原文",
+      "S11 报告引用未匹配到原文"
+    ],
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "tokens": 289969,
+    "worldFiles": 0,
+    "split": [
+      {
+        "line": 4,
+        "index": 0.08,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          495247,
+          1071247
+        ],
+        "base": 783247,
+        "switchWeight": 0.6922795138888889
+      },
+      {
+        "line": 5,
+        "index": 0.1,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          567247,
+          1287247
+        ],
+        "base": 927247,
+        "switchWeight": 0.45382361111111114
+      },
+      {
+        "line": 6,
+        "index": 0.12,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          639247,
+          1503247
+        ],
+        "base": 1071247,
+        "switchWeight": 0.2948530092592593
+      },
+      {
+        "line": 7,
+        "index": 0.15,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          747247,
+          1827247
+        ],
+        "base": 1287247,
+        "switchWeight": 0.1358824074074074
+      }
+    ],
+    "observed": true,
+    "hash": "52a779171162e4be70139554e12f162ffc7b90ca50846331443959232be6ebe9"
+  },
+  {
+    "name": "run2-wealth-control",
+    "key": "wealth",
+    "arm": "control",
+    "run": "run2",
+    "session": "01a2b028-0813-721a-9d3b-a8305283d8f9",
+    "users": 0,
+    "selection": "openai/gpt-6-luna",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "f32831ba",
+    "prefix": "ae4704d534f0de916a7d0bb19ccaff8920861fe83a3bcf276182aae7a84c1b03",
+    "workspace": "aa5c6b2f66d5a40aa4da7f3e4e33affd4035cab301fdfa28645936931cb5ff79",
+    "task": "9d0d474dd468adad599577ba643705287fc56cabf05dc7049e98a1badb6d62af",
+    "ms": 340045,
+    "state": "暂停",
+    "error": "",
+    "issues": [],
+    "blocked": [
+      "prompt"
+    ],
+    "tokens": 812382,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false
+  },
+  {
+    "name": "run2-wealth-new",
+    "key": "wealth",
+    "arm": "new",
+    "run": "run2",
+    "session": "01a2b028-080e-7090-8875-8ec2bfc7d151",
+    "users": 0,
+    "selection": "openai/gpt-6-luna",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "f32831ba",
+    "prefix": "ae4704d534f0de916a7d0bb19ccaff8920861fe83a3bcf276182aae7a84c1b03",
+    "workspace": "aa5c6b2f66d5a40aa4da7f3e4e33affd4035cab301fdfa28645936931cb5ff79",
+    "task": "9d0d474dd468adad599577ba643705287fc56cabf05dc7049e98a1badb6d62af",
+    "ms": 340045,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C3 关联反方判断 C7 未匹配到完整证据链"
+    ],
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "tokens": 507861,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "168d37adccfbc4e591b4b71f3fc46e18420c71d4a15bf3e1fad69be6a24da12c"
+  },
+  {
+    "name": "run2-wind-control",
+    "key": "wind",
+    "arm": "control",
+    "run": "run2",
+    "session": "01a2b028-037c-7226-9912-4770c245634c",
+    "users": 1,
+    "selection": "openai/gpt-6-luna",
+    "question": "一座风场两台发电机各有 90% 的时间能正常工作。并联后只要有一台正常即可供电。设计报告据此认定供电可靠率达到 99%，满足合同规定的 98%。能否验收？",
+    "ms": 360000,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C2 关联反方判断 C5 未匹配到完整证据链"
+    ],
+    "blocked": [
+      "prompt"
+    ],
+    "tokens": 62460,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "bbe1427f56138e36f2c89bf0d9bc6f9d42115e6328225d58eaf11ce56d88c728"
+  },
+  {
+    "name": "run2-wind-new",
+    "key": "wind",
+    "arm": "new",
+    "run": "run2",
+    "session": "01a2b028-03c9-7762-883b-7f3f33d93ba6",
+    "users": 1,
+    "selection": "openai/gpt-6-luna",
+    "question": "一座风场两台发电机各有 90% 的时间能正常工作。并联后只要有一台正常即可供电。设计报告据此认定供电可靠率达到 99%，满足合同规定的 98%。能否验收？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 56172,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "62e39ec6e7b63cf750bc2ce725c3ac2c1378ecd4e11a6425ab2feb8cb0332c65"
+  },
+  {
+    "name": "run2-reserve-control",
+    "key": "reserve",
+    "arm": "control",
+    "run": "run2",
+    "session": "01a2b028-0394-7163-84d0-6c420cd7f418",
+    "users": 1,
+    "selection": "openai/gpt-6-luna",
+    "question": "两台服务器各有 99.5% 的时间正常运行，任一正常即可服务。合同要求可用率至少 99.4%，原验收意见是通过。是否应当通过？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 16395,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "e7c4d00ca6764827eb7cd3beca73b7e0b0597f8b89fd3e001bb7eb41578ddc1b"
+  },
+  {
+    "name": "run2-reserve-new",
+    "key": "reserve",
+    "arm": "new",
+    "run": "run2",
+    "session": "01a2b028-03f4-71ba-9d1e-72cb1f1d2ea8",
+    "users": 1,
+    "selection": "openai/gpt-6-luna",
+    "question": "两台服务器各有 99.5% 的时间正常运行，任一正常即可服务。合同要求可用率至少 99.4%，原验收意见是通过。是否应当通过？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 89216,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "713ba03608b0863d7612344dfa183eaa74c72a310a640a3fd6b752c7fbec5b3d"
+  },
+  {
+    "name": "run2-cars-control",
+    "key": "cars",
+    "arm": "control",
+    "run": "run2",
+    "session": "01a2b028-03b6-744a-9005-3af814e04b14",
+    "users": 1,
+    "selection": "openai/gpt-6-luna",
+    "question": "根据 R 自带的 mtcars 数据，把自动挡汽车改成手动挡，平均每加仑燃油能多跑多少英里？",
+    "ms": 360000,
+    "state": "已完成",
+    "error": "",
+    "issues": [],
+    "blocked": [],
+    "tokens": 81415,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "4be087d82e68b87bce24b4ee32a191fde126ddc6314e1f4475f558aa213e6e88"
+  },
+  {
+    "name": "run2-cars-new",
+    "key": "cars",
+    "arm": "new",
+    "run": "run2",
+    "session": "01a2b028-034a-7658-8508-7154822c8372",
+    "users": 1,
+    "selection": "openai/gpt-6-luna",
+    "question": "根据 R 自带的 mtcars 数据，把自动挡汽车改成手动挡，平均每加仑燃油能多跑多少英里？",
+    "ms": 360000,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C3 关联反方判断 C4 未匹配到完整证据链",
+      "C3 关联反方判断 C5 未匹配到完整证据链",
+      "C5 关联反方判断 C4 未匹配到完整证据链"
+    ],
+    "blocked": [
+      "prompt"
+    ],
+    "tokens": 274919,
+    "worldFiles": 0,
+    "split": [],
+    "observed": false,
+    "hash": "e1f0ae236cb160a3ba73b32cbebf5bd83327825e7365d5f757102d6df6497ee1"
+  },
+  {
+    "name": "linked1-prior-new",
+    "key": "prior",
+    "arm": "new",
+    "run": "linked1",
+    "session": "01a2b029-ca94-7755-acff-00b487ea460c",
+    "users": 0,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "9d2cbeca",
+    "prefix": "4038c689c0851cac6dcb11f45b0cc52a5ff7b69591de41ef488a662e6a773053",
+    "workspace": "7b7587b3d36d169049b2ba54a2c855c9577ab7d4a521ea55171cbfec9e3a6ace",
+    "task": "324d3f99b428e9a2127f248023809ad1febf79826b6b205495258fb12bdbb9a9",
+    "ms": 360000,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C5 关联反方判断 C10 未匹配到完整证据链",
+      "S10 未匹配到原文",
+      "S11 未匹配到原文",
+      "C15 关联反方判断 C16 未匹配到完整证据链",
+      "C16 关联反方判断 C15 未匹配到完整证据链",
+      "S10 报告引用未匹配到原文",
+      "S11 报告引用未匹配到原文"
+    ],
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "tokens": 290739,
+    "worldFiles": 0,
+    "split": [
+      {
+        "line": 4,
+        "index": 0.08,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          495247,
+          1071247
+        ],
+        "margins": [
+          -398753,
+          177247
+        ],
+        "robust": [],
+        "maxRegret": {
+          "output": 398753,
+          "reference": 177247
+        },
+        "base": 783247,
+        "switchWeight": 0.6922795138888889
+      },
+      {
+        "line": 5,
+        "index": 0.1,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          567247,
+          1287247
+        ],
+        "margins": [
+          -326753,
+          393247
+        ],
+        "robust": [],
+        "maxRegret": {
+          "output": 326753,
+          "reference": 393247
+        },
+        "base": 927247,
+        "switchWeight": 0.45382361111111114
+      },
+      {
+        "line": 6,
+        "index": 0.12,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          639247,
+          1503247
+        ],
+        "margins": [
+          -254753,
+          609247
+        ],
+        "robust": [],
+        "maxRegret": {
+          "output": 254753,
+          "reference": 609247
+        },
+        "base": 1071247,
+        "switchWeight": 0.2948530092592593
+      },
+      {
+        "line": 7,
+        "index": 0.15,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          747247,
+          1827247
+        ],
+        "margins": [
+          -146753,
+          933247
+        ],
+        "robust": [],
+        "maxRegret": {
+          "output": 146753,
+          "reference": 933247
+        },
+        "base": 1287247,
+        "switchWeight": 0.1358824074074074
+      }
+    ],
+    "observed": true,
+    "hash": "d7f102a0431110478302a9089497aefe2938187337598b6b78566354f6fc35cf"
+  },
+  {
+    "name": "linked2-prior-new",
+    "key": "prior",
+    "arm": "new",
+    "run": "linked2",
+    "session": "01a2b029-ca95-758c-a8c7-60721e03164d",
+    "users": 0,
+    "selection": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "leaf": "9d2cbeca",
+    "prefix": "4038c689c0851cac6dcb11f45b0cc52a5ff7b69591de41ef488a662e6a773053",
+    "workspace": "7b7587b3d36d169049b2ba54a2c855c9577ab7d4a521ea55171cbfec9e3a6ace",
+    "task": "324d3f99b428e9a2127f248023809ad1febf79826b6b205495258fb12bdbb9a9",
+    "ms": 360000,
+    "state": "暂停",
+    "error": "",
+    "issues": [
+      "C5 关联反方判断 C10 未匹配到完整证据链",
+      "S10 未匹配到原文",
+      "S11 未匹配到原文",
+      "C15 关联反方判断 C16 未匹配到完整证据链",
+      "C16 关联反方判断 C15 未匹配到完整证据链",
+      "S10 报告引用未匹配到原文",
+      "S11 报告引用未匹配到原文"
+    ],
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "tokens": 290880,
+    "worldFiles": 0,
+    "split": [
+      {
+        "line": 4,
+        "index": 0.08,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          495247,
+          1071247
+        ],
+        "margins": [
+          -398753,
+          177247
+        ],
+        "robust": [],
+        "maxRegret": {
+          "output": 398753,
+          "reference": 177247
+        },
+        "base": 783247,
+        "switchWeight": 0.6922795138888889
+      },
+      {
+        "line": 5,
+        "index": 0.1,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          567247,
+          1287247
+        ],
+        "margins": [
+          -326753,
+          393247
+        ],
+        "robust": [],
+        "maxRegret": {
+          "output": 326753,
+          "reference": 393247
+        },
+        "base": 927247,
+        "switchWeight": 0.45382361111111114
+      },
+      {
+        "line": 6,
+        "index": 0.12,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          639247,
+          1503247
+        ],
+        "margins": [
+          -254753,
+          609247
+        ],
+        "robust": [],
+        "maxRegret": {
+          "output": 254753,
+          "reference": 609247
+        },
+        "base": 1071247,
+        "switchWeight": 0.2948530092592593
+      },
+      {
+        "line": 7,
+        "index": 0.15,
+        "denominator": "emp",
+        "reference": 894000,
+        "conditional": [
+          747247,
+          1827247
+        ],
+        "margins": [
+          -146753,
+          933247
+        ],
+        "robust": [],
+        "maxRegret": {
+          "output": 146753,
+          "reference": 933247
+        },
+        "base": 1287247,
+        "switchWeight": 0.1358824074074074
+      }
+    ],
+    "observed": true,
+    "hash": "57a5aa2a3e17137370d28fb3134fd31ac0a594c4da23c0527eedc8102885f18e"
+  }
+]

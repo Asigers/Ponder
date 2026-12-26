@@ -1,0 +1,41 @@
+{
+  "task": "ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+  "calculation": "K1",
+  "annualBreakEven": 102206.78996112422,
+  "cases": [
+    {
+      "amount": 50000,
+      "extra": 120061.07122958597,
+      "higher": 58734.390971114975,
+      "values": {
+        "FV_0pct_usd_real": 500000,
+        "FV_2pct_usd_real": 547486,
+        "FV_4pct_usd_real": 600305,
+        "FV_6pct_usd_real": 659040,
+        "FV_0pct_plus_10k_usd_real": 600000,
+        "FV_2pct_plus_10k_usd_real": 656983,
+        "FV_4pct_plus_10k_usd_real": 720366,
+        "FV_6pct_plus_10k_usd_real": 790848,
+        "increment_10k_per_year_at_4pct_real_usd": 120061,
+        "increment_return_4_to_6pct_on_50k_contribution_usd": 58735
+      }
+    },
+    {
+      "amount": 120000,
+      "extra": 120061.07122958597,
+      "higher": 140962.53833067557,
+      "values": {
+        "FV_0pct_usd_real": 1200000,
+        "FV_2pct_usd_real": 1313967,
+        "FV_4pct_usd_real": 1440733,
+        "FV_6pct_usd_real": 1581695,
+        "FV_0pct_plus_10k_usd_real": 1300000,
+        "FV_2pct_plus_10k_usd_real": 1423464,
+        "FV_4pct_plus_10k_usd_real": 1560794,
+        "FV_6pct_plus_10k_usd_real": 1713503,
+        "increment_10k_per_year_at_4pct_real_usd": 120061,
+        "increment_return_4_to_6pct_on_50k_contribution_usd": 140962
+      }
+    }
+  ]
+}

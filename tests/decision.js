@@ -1,0 +1,17 @@
+import { decision } from "./fixture.js";
+import { checkDecision } from "./check-decision.js";
+import { engine } from "../server/engine.js";
+import { active } from "../server/domain.js";
+import { setTimeout as sleep } from "node:timers/promises";
+import { writeFileSync } from "node:fs";
+const root = ".ponder-eval/decision-" + Date.now();
+const app = engine(root);
+const t = app.create(decision);
+console.log(root, t.id);
+const timer = setInterval(app.tick, 250);
+while (active(t)) await sleep(500);
+clearInterval(timer);
+writeFileSync(root + "/result.md", t.report);
+console.log(t.state, t.issues, t.report.slice(0, 300));
+if (t.state !== "已完成") process.exitCode = 1;
+checkDecision(t.report);

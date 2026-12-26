@@ -1,0 +1,850 @@
+--- a/server/contract.js
++++ b/server/contract.js
+@@ -51,12 +51,6 @@
+   depends: links,
+   calculations: z.array(id).optional(),
+   alternatives: z.array(s).optional(),
+-  // Each route is a complete alternative to the original conjunction.
+-  supportRoutes: z.array(z.array(id).min(1).max(32)).max(16).optional(),
+-  comparisons: z
+-    .array(z.array(s.max(120)).min(2).max(16))
+-    .max(16)
+-    .optional(),
+   assumptions: z.array(s).optional(),
+   state: label("成立", "暂定", "争议", "撤回", "待验证"),
+ });
+--- a/server/decisions.js
++++ /dev/null
+@@ -1,481 +0,0 @@
+-import { latest } from "./domain.js";
+-import { digest } from "./workspace.js";
+-import { solve } from "./worlds.js";
+-
+-const hash = (x) => digest(JSON.stringify(x));
+-const ordered = (x) => Object.entries(x).sort(([a], [b]) => a.localeCompare(b));
+-const unique = (a) => [...new Set(a)];
+-const fields = [
+-  "unit",
+-  "subject",
+-  "statistic",
+-  "baseline",
+-  "horizon",
+-  "condition",
+-];
+-// Only the AST subset produced by lineage.py. Never interpret Python text.
+-export function calculate(model, inputs = {}) {
+-  const values = new Map(Object.entries(inputs));
+-  const used = new Set();
+-  let budget = 512;
+-  function val(e) {
+-    if (--budget < 0) throw Error("表达式超限");
+-    if (Number.isFinite(e)) return e;
+-    if (typeof e === "string") {
+-      if (values.has(e)) return values.get(e);
+-      if (used.has(e) || !Object.hasOwn(model.terms, e))
+-        throw Error("无法解析 " + e);
+-      used.add(e);
+-      const x = val(model.terms[e]);
+-      values.set(e, x);
+-      return x;
+-    }
+-    if (!Array.isArray(e)) throw Error("不支持的符号");
+-    let [op, a, b] = e;
+-    a = val(a);
+-    b = val(b);
+-    const result = { Add: a + b, Sub: a - b, Mult: a * b, Div: a / b }[op];
+-    if (!Number.isFinite(result)) throw Error("非有限结果");
+-    return result;
+-  }
+-  for (const [k, v] of values)
+-    if (!model.inputs.includes(k) || !Number.isFinite(v))
+-      throw Error("输入不符");
+-  const output = val(model.output),
+-    reference = val(model.reference);
+-  if (!Number.isFinite(output) || !Number.isFinite(reference))
+-    throw Error("缺少输入");
+-  return { output, reference, margin: output - reference };
+-}
+-
+-function compile(t, b) {
+-  const calc = b.计算,
+-    src = t.lineage[calc],
+-    rows = b.反转见证,
+-    w = rows[0];
+-  const fixed = Object.keys(w.固定输入)[0],
+-    vary = Object.keys(w.变化输入)[0];
+-  const terms = Object.create(null);
+-  for (const v of src.bindings)
+-    terms[v.name] = Object.hasOwn(terms, v.name) ? null : v.formula;
+-  const model = {
+-    calc,
+-    terms,
+-    output: w.输出,
+-    reference: w.比较[0],
+-    inputs: [fixed, vary],
+-  };
+-  const tab = src.tables.find(
+-    (x) =>
+-      x.index === fixed && x.output === w.输出 && x.denominator === w.比较[0],
+-  );
+-  if (!tab) return;
+-  const range = unique([...w.变化输入[vary], terms[vary]]).sort(
+-    (a, b) => a - b,
+-  );
+-  if (!range.every(Number.isFinite)) return;
+-  const table = tab.values.map((index) => {
+-    const scores = range.map((m) =>
+-      calculate(model, { [fixed]: index, [vary]: m }),
+-    );
+-    const a = scores[0],
+-      z = scores.at(-1);
+-    const flip = a.margin * z.margin < 0;
+-    return {
+-      index,
+-      outputs: scores.map((s) => s.output),
+-      flip,
+-      ...(flip ? { mix: -a.margin / (z.margin - a.margin) } : {}),
+-    };
+-  });
+-  // Replay must agree before attributing an output column to a symbolic equation.
+-  for (const r of rows) {
+-    const row = table.find((x) => x.index === r.固定输入[fixed]);
+-    if (
+-      !row?.flip ||
+-      r.比较[0] !== model.reference ||
+-      r.变化输入[vary]?.some(
+-        (v, i) => Math.abs(row.outputs[range.indexOf(v)] - r.取值[i]) > 0.501,
+-      ) ||
+-      r.比较[1] !== terms[model.reference]
+-    )
+-      return;
+-  }
+-  const source = t.calculations.find((c) => c.id === calc);
+-  const dependencies = unique(
+-    src.bindings
+-      .flatMap((x) => x.inputs)
+-      .filter((k) => Object.hasOwn(terms, k)),
+-  );
+-  return {
+-    ...model,
+-    version: hash([src.hash, b.变量版本]),
+-    range,
+-    table,
+-    dependencies,
+-    source: source?.id,
+-  };
+-}
+-
+-export function compareVariables(reg, ids) {
+-  const vars = ids.map((k) =>
+-    reg.vars.filter((v) => v.id === k || v.uid === k),
+-  );
+-  if (vars.some((a) => a.length !== 1))
+-    return { ids, missing: ["变量未定义或有多次赋值"], conflicts: [] };
+-  const defs = vars.map(([v]) => v.def);
+-  const conflicts = [],
+-    missing = [];
+-  for (const field of fields) {
+-    const a = defs.map((d) => d?.[field]);
+-    if (unique(a.filter(Boolean)).length > 1)
+-      conflicts.push({ field, values: a });
+-    if (a.includes(undefined)) missing.push(field);
+-  }
+-  return { ids, versions: vars.map((a) => a[0].uid), missing, conflicts };
+-}
+-function compareRegistry(t, reg) {
+-  const grouped = new Map(),
+-    checks = [];
+-  for (const v of reg.vars)
+-    if (v.def?.identity) {
+-      if (!grouped.has(v.def.identity)) grouped.set(v.def.identity, []);
+-      grouped.get(v.def.identity).push(v.uid);
+-    }
+-  for (const [identity, keys] of grouped)
+-    if (keys.length > 1)
+-      checks.push({ identity, ...compareVariables(reg, keys) });
+-  for (const [calc, s] of Object.entries(t.lineage || {}))
+-    for (const g of s.series || []) {
+-      const ids = g.names.map((k) => calc + "." + k),
+-        widths = ids.map((id) => {
+-          const vars = reg.vars.filter((v) => v.id === id);
+-          return vars.length === 1 ? vars[0].length : null;
+-        });
+-      if (unique(widths.filter(Number.isFinite)).length > 1)
+-        checks.push({
+-          ids,
+-          calc,
+-          operation: g.function,
+-          conflicts: [{ field: "输入项数", values: widths }],
+-          missing: ["是否同一时间尺度"],
+-        });
+-    }
+-  return checks;
+-}
+-
+-// Same action labels and declared scope. A document id alone is not an observation identity.
+-export function competition(t, peers = []) {
+-  const groups = new Map(),
+-    pairs = [],
+-    models = [];
+-  let remaining = 32768;
+-  for (const p of [t, ...peers])
+-    for (const m of p.worlds || []) {
+-      if (!m.spec || m.error || m.count > remaining) continue;
+-      const s = m.spec,
+-        actions = Object.keys(s.actions).sort();
+-      const refs = s.constraints.map((c) => {
+-        const src = latest(p.sources || []).find(
+-          (x) => x.id === c.ref && x.verified,
+-        );
+-        return src
+-          ? hash([src.archiveHash || src.url, src.quote])
+-          : [p.id, c.ref];
+-      });
+-      const id = [p.id, m.id, m.version];
+-      models.push({
+-        id,
+-        leaf: p.originLeaf,
+-        title: m.title,
+-        assumptions: s.assumptions,
+-        common: m.common,
+-        prior: m.prior?.winners,
+-      });
+-      const key = hash([
+-        s.scope ? ["scope", s.scope] : ["lineage", p.originLeaf ? t.id : p.id],
+-        actions,
+-        Object.keys(s.domains).sort(),
+-        s.constraints.map(({ ref, ...c }, i) => [refs[i], c]),
+-      ]);
+-      if (!groups.has(key)) groups.set(key, []);
+-      groups.get(key).push({ id, m });
+-      remaining -= m.count;
+-    }
+-  for (const group of groups.values()) {
+-    if (group.length < 2) continue;
+-    const rows = group.map(({ m }) => {
+-      const byInput = new Map();
+-      solve(m.spec, (rs) =>
+-        rs.forEach((r) => byInput.set(JSON.stringify(ordered(r.x)), r)),
+-      );
+-      return byInput;
+-    });
+-    for (let i = 0; i < group.length; i++)
+-      for (let j = 0; j < i; j++) {
+-        if (pairs.length >= 48) return { models, pairs, truncated: true };
+-        let shared = 0,
+-          opposed = 0,
+-          point;
+-        for (const [key, a] of rows[i]) {
+-          const b = rows[j].get(key);
+-          if (!b) continue;
+-          shared++;
+-          if (!a.winners.some((k) => b.winners.includes(k))) {
+-            opposed++;
+-            point ??= {
+-              input: a.x,
+-              outputs: [a.payoffs, b.payoffs],
+-              winners: [a.winners, b.winners],
+-            };
+-          }
+-        }
+-        pairs.push({ ids: [group[i].id, group[j].id], shared, opposed, point });
+-      }
+-  }
+-  return { models, pairs: pairs.sort((a, b) => b.opposed - a.opposed) };
+-}
+-
+-// A threshold extracted from prose is a hypothesis, not a formal statement.
+-// Bind only to a named input in a linked calculation. No topic vocabulary.
+-function candidate(c, m) {
+-  const [key, hidden] = m.inputs;
+-  if (!(c.calculations || []).includes(m.calc)) return;
+-  const match = new RegExp(
+-    "(?:^|[^a-z0-9_])" +
+-      key +
+-      "\\s*(>=|>|≥|高于|超过)\\s*(?:约)?\\s*(\\d+(?:\\.\\d+)?)\\s*(%?)",
+-    "i",
+-  ).exec(c.text);
+-  if (!match) return;
+-  const n = Number(match[2]) / (match[3] ? 100 : 1);
+-  const row = m.table.find(
+-    (r) =>
+-      r.flip && ([">=", "≥"].includes(match[1]) ? r.index >= n : r.index > n),
+-  );
+-  if (!row) return;
+-  return {
+-    claim: c.id,
+-    version: c.version,
+-    calculation: m.calc,
+-    condition: match[0].trim().replace(/^[^a-z0-9_]/i, ""),
+-    fixed: { [key]: row.index },
+-    unresolved: hidden,
+-    outputs: row.outputs,
+-    reference: m.terms[m.reference],
+-    domain: m.range,
+-  };
+-}
+-
+-export function decisionState(t, reg, bindings, rules, peers = []) {
+-  const programs = [],
+-    candidates = [],
+-    checks = compareRegistry(t, reg);
+-  for (const b of bindings) {
+-    try {
+-      const m = compile(t, b);
+-      if (m) programs.push(m);
+-    } catch {
+-      /* an unsupported equation has no authoritative decision */
+-    }
+-  }
+-  const claims = latest(t.claims),
+-    rejected = new Map(),
+-    paths = new Map(),
+-    routes = new Map();
+-  const ids = new Set(claims.map((c) => c.id));
+-  for (const c of claims) {
+-    const conflicts = (c.comparisons || []).map((a) =>
+-      compareVariables(reg, a),
+-    );
+-    checks.push(...conflicts.map((x) => ({ ...x, claim: c.id })));
+-    const reasons = [];
+-    const old = t.revision?.decisions?.basis.find(
+-      (x) => x.claim === c.id && x.version === c.version,
+-    );
+-
+-    if (
+-      old?.pins &&
+-      hash(old.pins) !== hash(conflicts.map((x) => x.versions || []))
+-    )
+-      reasons.push("口径绑定版本已变化");
+-    if (t.stale?.includes(c.id)) reasons.push("原依据已变化");
+-    if (c.state === "撤回") reasons.push("已撤回");
+-    for (const rule of rules)
+-      if (rule.claim === c.id && rule.current && rule.witness)
+-        reasons.push(rule.model + " 域内反例");
+-    if (
+-      conflicts.some(
+-        (x) =>
+-          x.conflicts.length || x.missing.includes("变量未定义或有多次赋值"),
+-      )
+-    )
+-      reasons.push("比较口径冲突或变量无法定位");
+-    if (reasons.length) {
+-      rejected.set(c.id, reasons);
+-      paths.set(c.id, [c.id]);
+-    }
+-    const options =
+-      c.depends?.length || !c.supportRoutes?.length
+-        ? [c.depends || [], ...(c.supportRoutes || [])]
+-        : c.supportRoutes;
+-    routes.set(c.id, options);
+-    for (const p of programs) {
+-      const hit = candidate(c, p);
+-      if (hit) candidates.push(hit);
+-    }
+-  }
+-  // Least fixed point: a cycle alone cannot rescue a broken derivation.
+-  const alive = new Map();
+-  for (let n = -1; n !== alive.size;) {
+-    n = alive.size;
+-    for (const c of claims) {
+-      if (rejected.has(c.id) || alive.has(c.id)) continue;
+-      const route = routes.get(c.id).find((a) => a.every((k) => alive.has(k)));
+-      if (route) alive.set(c.id, route);
+-    }
+-  }
+-  for (let n = -1; n !== paths.size;) {
+-    n = paths.size;
+-    for (const c of claims) {
+-      if (alive.has(c.id) || paths.has(c.id)) continue;
+-      const deps = routes.get(c.id).flat(),
+-        bad = deps.find((k) => paths.has(k) || !ids.has(k));
+-      if (bad) paths.set(c.id, [c.id, ...(paths.get(bad) || [bad])]);
+-    }
+-  }
+-  const basis = claims.map((c) => {
+-    const route = alive.get(c.id),
+-      reason =
+-        rejected.get(c.id) ||
+-        (!route ? [paths.has(c.id) ? "无有效前提路径" : "循环无独立依据"] : []);
+-    return {
+-      claim: c.id,
+-      version: c.version,
+-      pins:
+-        t.revision?.decisions?.basis.find(
+-          (x) => x.claim === c.id && x.version === c.version,
+-        )?.pins ||
+-        checks.filter((x) => x.claim === c.id).map((x) => x.versions || []),
+-      eligible: !!route,
+-      route,
+-      reason,
+-      path: paths.get(c.id),
+-      conditional: candidates.some((x) => x.claim === c.id),
+-    };
+-  });
+-  const rivals = competition(t, peers);
+-  const branches = [t, ...peers]
+-    .filter((p) => p.answer || p.report || p.predictions?.length)
+-    .map((p) => ({
+-      id: p.id,
+-      leaf: p.originLeaf,
+-      version: p.history?.length,
+-      position: (p.answer || p.report || "").slice(0, 440),
+-      inputs: (p.library || []).map((s) => s.hash),
+-      predictions: latest(p.predictions || [])
+-        .slice(-8)
+-        .map((q) => [q.id, q.text, q.claim]),
+-      assumptions: latest(p.claims || [])
+-        .filter((c) => c.kind === "假设" && c.state !== "撤回")
+-        .map((c) => [c.id, c.text.slice(0, 180)])
+-        .slice(-8),
+-    }));
+-  // One empirical mean permits multiple conditional predictions on the same inputs.
+-  const alternatives = programs.map((m) => ({
+-    calculation: m.calc,
+-    coordinate: m.inputs[0],
+-    varying: m.inputs[1],
+-    aggregate: m.terms[m.inputs[1]],
+-    conditional: [m.range[0], m.range.at(-1)],
+-    competing: m.table
+-      .filter((r) => r.flip)
+-      .map((r) => ({
+-        input: r.index,
+-        pooled: r.outputs[1],
+-        subgroups: [r.outputs[0], r.outputs.at(-1)],
+-        threshold: r.mix,
+-      })),
+-    evidence: m.version,
+-  }));
+-  return {
+-    programs,
+-    candidates,
+-    checks,
+-    basis,
+-    rivals,
+-    branches,
+-    alternatives,
+-  };
+-}
+-
+-export function observations(d) {
+-  if (!d) return {};
+-  const invalid = d.basis.filter((c) => !c.eligible);
+-  const diff = d.checks.filter((c) => c.conflicts.length || c.claim);
+-  return {
+-    ...(d.alternatives?.length
+-      ? {
+-          同一总体均值下的条件预测: d.alternatives
+-            .slice(0, 4)
+-            .map((x) => ({ ...x, competing: x.competing.slice(0, 6) })),
+-        }
+-      : {}),
+-    ...(d.programs.length
+-      ? {
+-          可执行比较: d.programs.slice(-4).map((m) => ({
+-            计算: m.calc,
+-            输入: m.inputs,
+-            式: m.terms,
+-            输出: m.output,
+-            基准: m.reference,
+-            变化取值: m.range,
+-            同一输入的反转: m.table
+-              .filter((x) => x.flip)
+-              .slice(0, 8)
+-              .map((r) => ({
+-                固定值: r.index,
+-                结果: r.outputs,
+-                两端混合打平时末端权重: r.mix,
+-              })),
+-            范围: "计算情景，混合权重未观测",
+-          })),
+-        }
+-      : {}),
+-    ...(invalid.length ? { 失效路径: invalid.slice(0, 16) } : {}),
+-    ...(d.candidates.length
+-      ? { 条件不足的候选规则: d.candidates.slice(0, 8) }
+-      : {}),
+-    ...(diff.length ? { 跨计算口径: diff.slice(0, 10) } : {}),
+-    ...(d.rivals.pairs.length ? { 模型分歧: d.rivals.pairs.slice(0, 8) } : {}),
+-    ...(d.branches.length > 1
+-      ? { 会话模型: d.branches.slice(0, 6).map(({ inputs, ...b }) => b) }
+-      : {}),
+-  };
+-}
+-export function blockedBasis(t) {
+-  const current = new Map(latest(t.claims || []).map((c) => [c.id, c]));
+-  return new Map(
+-    (t.revision?.decisions?.basis || [])
+-      .filter((b) => !b.eligible && current.get(b.claim)?.version === b.version)
+-      .map((b) => [b.claim, b]),
+-  );
+-}
+-export function reportConflicts(t) {
+-  const blocked = blockedBasis(t),
+-    defects = [];
+-  for (const [id, b] of blocked) {
+-    const c = latest(t.claims).find((x) => x.id === id);
+-    if (c.state === "撤回") continue;
+-    if (t.report.includes("](#" + id + ")") || t.report.includes(c.text))
+-      defects.push(
+-        "失效依据 " +
+-          id +
+-          " · " +
+-          b.reason.join("、") +
+-          " " +
+-          (b.path || []).join(" ← "),
+-      );
+-  }
+-  return defects;
+-}
+--- a/server/domain.js
++++ b/server/domain.js
+@@ -272,31 +272,17 @@
+   const has = (xs, id) => xs.some((x) => x.id === id);
+   // A competing claim can be cited as a counterargument, never as raw evidence.
+   // Build a grounded set from actual excerpts; a cycle alone cannot qualify.
+-  const groundRoutes = (c) =>
+-    c.depends.length || !c.supportRoutes?.length
+-      ? [c.depends, ...(c.supportRoutes || [])]
+-      : c.supportRoutes;
+-  const rejected = new Set(
+-    (t.revision?.decisions?.basis || [])
+-      .filter(
+-        (b) =>
+-          !b.eligible &&
+-          claims.some((c) => c.id === b.claim && c.version === b.version),
+-      )
+-      .map((b) => b.claim),
+-  );
+   const grounded = new Set();
+   for (let size = -1; size !== grounded.size;) {
+     size = grounded.size;
+     for (const c of claims)
+       if (
+         c.state !== "撤回" &&
+-        !rejected.has(c.id) &&
+-        (c.support.length || c.depends.length || c.supportRoutes?.length) &&
++        (c.support.length || c.depends.length) &&
+         c.support.every((id) =>
+           sources.some((s) => s.id === id && s.verified),
+         ) &&
+-        groundRoutes(c).some((a) => a.every((id) => grounded.has(id)))
++        c.depends.every((id) => grounded.has(id))
+       )
+         grounded.add(c.id);
+   }
+@@ -305,9 +291,7 @@
+       out.push(c.id + " 缺少节点或前提");
+     if (
+       c.state === "成立" &&
+-      groundRoutes(c).every((a) =>
+-        a.some((id) => claims.find((x) => x.id === id)?.state === "撤回"),
+-      )
++      c.depends.some((id) => claims.find((x) => x.id === id)?.state === "撤回")
+     )
+       out.push(c.id + " 依赖已撤回判断");
+     if (
+@@ -320,7 +304,6 @@
+       c.state !== "撤回" &&
+       !c.support.length &&
+       !c.depends.length &&
+-      !c.supportRoutes?.length &&
+       !(
+         c.kind === "推论" &&
+         c.calculations?.length &&
+--- a/server/engine.js
++++ b/server/engine.js
+@@ -1,4 +1,3 @@
+-import { reportConflicts } from "./decisions.js";
+ import { updateRevision, viewRevision } from "./revision.js";
+ import {
+   compareWorlds,
+@@ -354,7 +353,6 @@
+     const problems = t.adaptive ? (t.host ? [] : gaps(t)) : issues(t);
+     if (t.adaptive && !t.report.trim()) problems.push("缺少交付正文");
+     if (t.adaptive && !t.host) {
+-      problems.push(...reportConflicts(t));
+       for (const m of t.report.matchAll(/\]\(#([\w-]+)\)/g))
+         if (
+           ![
+@@ -473,7 +471,7 @@
+           await Promise.allSettled([...token.pending]);
+           if (!live()) return;
+           if (enabled) {
+-            const changed = await updateRevision(work, t, peers(t));
++            const changed = await updateRevision(work, t);
+             if (!live()) return;
+             if (changed) save(t);
+           }
+@@ -897,7 +895,6 @@
+         // Keep Pi in the same session. Continue only while the defect count falls.
+         if (
+           t.issues.length &&
+-          !t.issues.some((x) => x.startsWith("失效依据 ")) &&
+           !t.parallelPeer &&
+           !t.originLeaf &&
+           !closing &&
+--- a/server/findings.js
++++ b/server/findings.js
+@@ -1,4 +1,3 @@
+-import { blockedBasis } from "./decisions.js";
+ import { latest, publish, issues } from "./domain.js";
+ export function submit(t, name, raw) {
+   if (name === "research.json") return publish(t, raw);
+@@ -77,17 +76,12 @@
+ export function status(t) {
+   const cs = latest(t.claims),
+     ss = latest(t.sources);
+-  const blocked = blockedBasis(t);
+   const states = new Map();
+   function check(c, path = new Set()) {
+     if (!c) return "待验证";
+-    if (blocked.has(c.id) && c.state !== "撤回") return "依据失效";
+     if (path.has(c.id)) return "循环依赖";
+     if (states.has(c.id)) return states.get(c.id);
+-    const route = t.revision?.decisions?.basis.find(
+-      (b) => b.claim === c.id && b.version === c.version,
+-    )?.route;
+-    const links = (route || c.depends).map((id) =>
++    const links = c.depends.map((id) =>
+       check(
+         cs.find((x) => x.id === id),
+         new Set([...path, c.id]),
+--- a/server/lineage.py
++++ b/server/lineage.py
+@@ -11,53 +11,6 @@
+     raise ValueError('AST too large')
+ bindings = []
+ tables = []
+-# Restricted numeric expression tree, interpreted as data in the workbench.
+-def formula(n, depth=0):
+-    if depth > 14:
+-        return
+-    if number(n) is not None:
+-        return number(n)
+-    if isinstance(n,ast.Name):
+-        return n.id
+-    if isinstance(n,ast.BinOp) and isinstance(n.op,(ast.Add,ast.Sub,ast.Mult,ast.Div)):
+-        a,b=formula(n.left,depth+1),formula(n.right,depth+1)
+-        if a is not None and b is not None:
+-            return [type(n.op).__name__,a,b]
+-
+-def size(n):
+-    if isinstance(n,(ast.List,ast.Tuple)) and all(number(x) is not None for x in n.elts):
+-        return len(n.elts)
+-    if not isinstance(n,ast.BinOp):
+-        return
+-    a,b=size(n.left),size(n.right)
+-    if isinstance(n.op,ast.Add) and a is not None and b is not None:
+-        return a+b
+-    if isinstance(n.op,ast.Mult):
+-        for width,times in [(a,number(n.right)),(b,number(n.left))]:
+-            if width is not None and type(times) is int and 0<=times<=100000:
+-                return min(100000000,width*times)
+-
+-# Compare sequences passed to the same length-sensitive calculation.
+-series=[]
+-functions={f.name for f in tree.body if isinstance(f,ast.FunctionDef) and
+-    any(isinstance(q,ast.Call) and isinstance(q.func,ast.Name) and q.func.id in ('len','enumerate') for q in ast.walk(f))}
+-for n in tree.body:
+-    if isinstance(n,ast.For):
+-        targets=n.target.elts if isinstance(n.target,ast.Tuple) else [n.target]
+-        for i,t in enumerate(targets):
+-            if not isinstance(t,ast.Name):
+-                continue
+-            if not isinstance(n.iter,(ast.List,ast.Tuple)):
+-                continue
+-            group=[]
+-            for row in n.iter.elts:
+-                val=row if len(targets)==1 else (row.elts[i] if isinstance(row,(ast.List,ast.Tuple)) and i<len(row.elts) else None)
+-                if isinstance(val,ast.Name):
+-                    group.append(val.id)
+-            for q in ast.walk(n):
+-                if (len(group)>1 and isinstance(q,ast.Call) and isinstance(q.func,ast.Name)
+-                    and q.func.id in functions and q.args and isinstance(q.args[0],ast.Name) and q.args[0].id==t.id):
+-                    series.append(dict(function=q.func.id, names=group[:64],line=q.lineno))
+ 
+ def number(n):
+     if isinstance(n, ast.Constant) and type(n.value) in (int, float):
+@@ -73,7 +26,7 @@
+     name = n.targets[0].id
+     refs = sorted({x.id for x in ast.walk(n.value) if isinstance(x, ast.Name)})
+     bindings.append(dict(name=name, line=n.lineno, expr=ast.unparse(n.value)[:240],
+-                         inputs=refs[:24], literal=number(n.value),formula=formula(n.value),length=size(n.value)))
++                         inputs=refs[:24], literal=number(n.value)))
+ 
+ for n in tree.body:
+     statement(n)
+@@ -102,4 +55,4 @@
+     if not (isinstance(b,ast.BinOp) and isinstance(b.op,ast.Div) and isinstance(b.right,ast.Name) and ast.dump(a)==ast.dump(b.left)):
+         continue
+     tables.append(dict(index=n.target.id, values=vals, output=ast.unparse(a)[:160], denominator=b.right.id))
+-print(json.dumps(dict(schema=2,series=series[:16],bindings=bindings[:96],tables=tables[:8]),allow_nan=False))
++print(json.dumps(dict(bindings=bindings[:96],tables=tables[:8]),allow_nan=False))
+--- a/server/revision.js
++++ b/server/revision.js
+@@ -1,4 +1,3 @@
+-import { decisionState, observations } from "./decisions.js";
+ import { execFile } from "node:child_process";
+ import { fileURLToPath } from "node:url";
+ import fs from "node:fs";
+@@ -17,9 +16,6 @@
+   symbol: z.string().regex(/^[a-zA-Z_]\w*$/),
+   meaning: z.string().min(1).max(250),
+   unit: z.string().min(1).max(60),
+-  identity: z.string().min(1).max(120).optional(),
+-  statistic: z.string().min(1).max(120).optional(),
+-  baseline: z.string().min(1).max(120).optional(),
+   subject: z.string().max(160).optional(),
+   condition: z.string().max(200).optional(),
+   horizon: z.string().max(80).optional(),
+@@ -52,8 +48,7 @@
+ export async function registry(work, t) {
+   const cache = (t.lineage ??= {});
+   for (const c of t.calculations.filter((c) => !c.error).slice(-32)) {
+-    if (cache[c.id]?.schema === 2 && cache[c.id]?.hash === digest(c.command))
+-      continue;
++    if (cache[c.id]?.hash === digest(c.command)) continue;
+     cache[c.id] = {
+       hash: digest(c.command),
+       ...(await parseScript(c.command)),
+@@ -228,7 +223,7 @@
+   });
+   return rows;
+ }
+-export async function updateRevision(work, t, peers = []) {
++export async function updateRevision(work, t) {
+   const reg = features.semantics ? await registry(work, t) : undefined;
+   const bindings = reg ? semantics(t, reg) : [];
+   const rules = reg
+@@ -243,10 +238,7 @@
+       )
+     : [];
+   const beliefs = features.beliefs ? support(t) : [];
+-  const decisions = reg
+-    ? decisionState(t, reg, bindings, rules, peers)
+-    : undefined;
+-  const state = { reg, bindings, beliefs, rules, decisions };
++  const state = { reg, bindings, beliefs, rules };
+   const id = hash(state);
+   if (t.revision?.id === id) return false;
+   const old = t.revision;
+@@ -270,18 +262,6 @@
+     time: Date.now(),
+     changes,
+     changedVariables,
+-    decisionChanges: decisions?.basis.filter(
+-      (b) =>
+-        !old?.decisions?.basis.some(
+-          (x) => x.claim === b.claim && hash(x) === hash(b),
+-        ),
+-    ),
+-    branchVersions: decisions?.branches.map((b) => [
+-      b.id,
+-      b.leaf,
+-      b.version,
+-      hash(b),
+-    ]),
+   });
+   t.revisionLog = t.revisionLog.slice(-64);
+   return true;
+@@ -313,19 +293,20 @@
+         }
+       : undefined,
+     data: {
+-      ...observations(r.decisions),
+       ...(features.beliefs && changes.length
+         ? {
+-            支持变动: changes.slice(0, 8).map((c) => ({
+-              判断: c.id,
+-              当前文本: c.text.slice(0, 180),
+-              版本: c.version,
+-              依据状态: c.status,
+-              路径: c.paths.slice(0, 4),
+-              仍有引文: c.support?.filter((k) =>
+-                latest(t.sources).some((s) => s.id === k && s.verified),
+-              ),
+-            })),
++            支持变动: changes
++              .slice(0, 8)
++              .map((c) => ({
++                判断: c.id,
++                当前文本: c.text.slice(0, 180),
++                版本: c.version,
++                依据状态: c.status,
++                路径: c.paths.slice(0, 4),
++                仍有引文: c.support?.filter((k) =>
++                  latest(t.sources).some((s) => s.id === k && s.verified),
++                ),
++              })),
+           }
+         : {}),
+       ...(r.rules?.length
+--- a/server/worlds.js
++++ b/server/worlds.js
+@@ -14,10 +14,6 @@
+ const expr = z.strictObject({
+   terms: z.record(key, num),
+   offset: num.default(0),
+-  products: z
+-    .array(z.tuple([key, key, num]))
+-    .max(24)
+-    .optional(),
+ });
+ const constraint = expr.extend({
+   op: z.enum(["=", "<=", ">="]),
+@@ -29,7 +25,6 @@
+   domains: z.record(key, z.array(num).min(1).max(500)),
+   constraints: z.array(constraint).max(40),
+   actions: z.record(key, expr),
+-  scope: key.optional(),
+   assumptions: z.array(z.string().max(240)).max(20).default([]),
+   probabilities: z.array(num.nonnegative()).max(8192).optional(),
+   claims: z.array(key).max(32).default([]),
+@@ -56,13 +51,8 @@
+   },
+   可选: "assumptions、claims、calculations 字符串数组；probabilities 按可行组合顺序指定联合先验。最多8192种组合，收益越高越好",
+ };
+-const symbols = (e) => [
+-  ...Object.keys(e.terms),
+-  ...(e.products || []).flatMap(([a, b]) => [a, b]),
+-];
+ const value = (e, x) =>
+-  Object.entries(e.terms).reduce((a, [k, w]) => a + w * x[k], e.offset) +
+-  (e.products || []).reduce((v, [a, b, w]) => v + w * x[a] * x[b], 0);
++  Object.entries(e.terms).reduce((a, [k, w]) => a + w * x[k], e.offset);
+ const near = (a, b) =>
+   Math.abs(a - b) <= 1e-10 * Math.max(1, Math.abs(a), Math.abs(b));
+ const pass = (v, c) =>
+@@ -143,7 +133,7 @@
+   }
+   return result;
+ }
+-export function solve(raw, visit) {
++export function solve(raw) {
+   const s = spec.parse(raw),
+     keys = Object.keys(s.domains),
+     actions = Object.entries(s.actions);
+@@ -161,7 +151,7 @@
+   }
+   if (count > 8192) throw Error("组合超过 8192");
+   for (const e of [...s.constraints, ...Object.values(s.actions)])
+-    for (const k of symbols(e))
++    for (const k of Object.keys(e.terms))
+       if (!Object.hasOwn(s.domains, k)) throw Error("未知变量 " + k);
+   const rows = [];
+   for (let i = 0; i < count; i++) {
+@@ -180,12 +170,11 @@
+     rows.push({ x, checks, payoffs, winners: winners(payoffs) });
+   }
+   if (!rows.length) throw Error("声明的有限域内无可行组合");
+-  if (typeof visit === "function") visit(rows);
+   const tests = s.rules?.map((rule) => {
+     if (
+       !Object.hasOwn(s.actions, rule.winner) ||
+       rule.when.some((c) =>
+-        symbols(c).some((k) => !Object.hasOwn(s.domains, k)),
++        Object.keys(c.terms).some((k) => !Object.hasOwn(s.domains, k)),
+       )
+     )
+       throw Error("命题引用未知选项或变量");

@@ -1,0 +1,594 @@
+--- a/server/engine.js
++++ b/server/engine.js
+@@ -1,4 +1,3 @@
+-import { updateRevision, viewRevision } from "./revision.js";
+ import {
+   compareWorlds,
+   decisionContext,
+@@ -470,12 +469,6 @@
+           }
+           await Promise.allSettled([...token.pending]);
+           if (!live()) return;
+-          if (enabled) {
+-            const changed = await updateRevision(work, t);
+-            if (!live()) return;
+-            if (changed) save(t);
+-          }
+-          const revision = enabled ? viewRevision(t) : {};
+           const state = knowledge(t);
+           const o = observation(t, state);
+           const env = environment(t, peers(t));
+@@ -505,9 +498,7 @@
+             }
+           }
+           return reply({
+-            focus: revision.focus,
+             data: {
+-              ...revision.data,
+               决策对照: env.决策对照,
+               ...o?.data,
+               变化: o?.delta,
+--- a/server/guard.ts
++++ b/server/guard.ts
+@@ -1,4 +1,3 @@
+-import { project, prioritize } from "./projection.js";
+ import { Type } from "typebox";
+ import { register, request } from "./bridge.ts";
+ import { allowed } from "./workspace.js";
+@@ -77,7 +76,7 @@
+           tool: e.messages.at(-1)?.toolName,
+         }).catch(() => null)
+       : null;
+-    const messages = project(e.messages, snapshot?.focus);
++    const messages = [...e.messages];
+     // Keep the changing clock at the end so prior turns remain cacheable.
+     const i = messages.findLastIndex(
+       (m: any) => m.role === "user" || (adaptive && m.role === "toolResult"),
+@@ -96,11 +95,7 @@
+           ? [
+               {
+                 type: "text",
+-                text: JSON.stringify({
+-                  工作区观测: snapshot.focus
+-                    ? prioritize(snapshot.data)
+-                    : snapshot.data,
+-                }),
++                text: JSON.stringify({ 工作区观测: snapshot.data }),
+               },
+             ]
+           : []),
+--- a/server/lineage.py
++++ /dev/null
+@@ -1,58 +0,0 @@
+-"""Parse submitted source as data only. No imports or execution from the input."""
+-import ast
+-import json
+-import resource
+-import sys
+-
+-resource.setrlimit(resource.RLIMIT_CPU, (1, 1))
+-tree = ast.parse(sys.stdin.read(65536))
+-nodes = list(ast.walk(tree))
+-if len(nodes) > 6000:
+-    raise ValueError('AST too large')
+-bindings = []
+-tables = []
+-
+-def number(n):
+-    if isinstance(n, ast.Constant) and type(n.value) in (int, float):
+-        return n.value
+-    if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub):
+-        v = number(n.operand)
+-        if v is not None:
+-            return -v
+-
+-def statement(n):
+-    if not isinstance(n, ast.Assign) or len(n.targets) != 1 or not isinstance(n.targets[0], ast.Name):
+-        return
+-    name = n.targets[0].id
+-    refs = sorted({x.id for x in ast.walk(n.value) if isinstance(x, ast.Name)})
+-    bindings.append(dict(name=name, line=n.lineno, expr=ast.unparse(n.value)[:240],
+-                         inputs=refs[:24], literal=number(n.value)))
+-
+-for n in tree.body:
+-    statement(n)
+-    if not (isinstance(n, ast.For) and isinstance(n.target, ast.Name) and isinstance(n.iter, (ast.List, ast.Tuple))):
+-        continue
+-    for stmt in n.body:
+-        statement(stmt)
+-    vals = [number(x) for x in n.iter.elts]
+-    if not vals or None in vals or len(vals)>256 or n.orelse:
+-        continue
+-    if not all(isinstance(x, ast.Assign) for x in n.body[:-1]):
+-        continue
+-    last=n.body[-1]
+-    if not isinstance(last,ast.Expr) or not isinstance(last.value,ast.Call):
+-        continue
+-    call=last.value
+-    if not isinstance(call.func, ast.Name) or call.func.id!='print' or len(call.args)<3 or call.keywords:
+-        continue
+-    if ast.unparse(call.args[0])!=n.target.id:
+-        continue
+-    def unwrap(v):
+-        if isinstance(v,ast.Call) and isinstance(v.func,ast.Name) and v.func.id=='round' and v.args:
+-            return v.args[0]
+-        return v
+-    a,b=map(unwrap,call.args[-2:])
+-    if not (isinstance(b,ast.BinOp) and isinstance(b.op,ast.Div) and isinstance(b.right,ast.Name) and ast.dump(a)==ast.dump(b.left)):
+-        continue
+-    tables.append(dict(index=n.target.id, values=vals, output=ast.unparse(a)[:160], denominator=b.right.id))
+-print(json.dumps(dict(bindings=bindings[:96],tables=tables[:8]),allow_nan=False))
+--- a/server/main.js
++++ b/server/main.js
+@@ -135,9 +135,6 @@
+             ({
+               worlds,
+               worldHistory,
+-              revision,
+-              revisionLog,
+-              lineage,
+               modelObservations,
+               points,
+               stress,
+--- a/server/models.js
++++ b/server/models.js
+@@ -167,9 +167,6 @@
+     "stress",
+     "worlds",
+     "worldHistory",
+-    "revision",
+-    "revisionLog",
+-    "lineage",
+     "probes",
+     "replays",
+   ])
+--- a/server/projection.js
++++ /dev/null
+@@ -1,70 +0,0 @@
+-// Preserve every tool call, result id, error, user message and recent exchange.
+-// Only the transient Pi request is altered. Files and session entries stay intact.
+-export function project(messages, focus, budget = 60000) {
+-  const out = messages.slice();
+-  if (!focus) return out;
+-  const calls = new Map();
+-  for (const m of messages)
+-    if (m.role === "assistant" && Array.isArray(m.content))
+-      for (const c of m.content) if (c.type === "toolCall") calls.set(c.id, c);
+-  const candidates = [];
+-  let size = 0;
+-  for (const [i, m] of messages.entries()) {
+-    if (
+-      m.role !== "toolResult" ||
+-      m.isError ||
+-      !Array.isArray(m.content) ||
+-      m.content.some((x) => x.type !== "text")
+-    )
+-      continue;
+-    const text = m.content.map((x) => x.text).join("\n");
+-    size += text.length;
+-    if (
+-      i >= messages.length - 6 ||
+-      text.length < 1300 ||
+-      ![
+-        "read",
+-        "web_search",
+-        "fetch_content",
+-        "get_search_content",
+-        "grep",
+-        "source_check",
+-      ].includes(m.toolName)
+-    )
+-      continue;
+-    const call = calls.get(m.toolCallId);
+-    if (!call) continue;
+-    const source = focus.files?.[call.arguments?.url] || call.arguments?.path;
+-    const relevant = focus.refs?.some(
+-      (x) => x && ((source && source === x) || text.includes(x)),
+-    );
+-    candidates.push({ i, m, text, source, relevant });
+-  }
+-  for (const { i, m, text, source, relevant } of candidates.sort(
+-    (a, b) => Number(a.relevant) - Number(b.relevant) || a.i - b.i,
+-  )) {
+-    if (size <= budget) break;
+-    const excerpt = text.slice(0, relevant ? 1250 : 350);
+-    const value = JSON.stringify({
+-      归档摘要: m.toolName,
+-      原件: source,
+-      会话结果: m.toolCallId,
+-      原长度: text.length,
+-      开头: excerpt,
+-      末尾: text.slice(-200),
+-    });
+-    if (value.length >= text.length) continue;
+-    out[i] = { ...m, content: [{ type: "text", text: value }] };
+-    size -= text.length - value.length;
+-  }
+-  return out;
+-}
+-export function prioritize(data) {
+-  const { 决策对照, 支持变动, 语义绑定, 隔离复算, ...rest } = data;
+-  // Drop redundant raw variations only when that experiment has a decision table.
+-  const residual = 隔离复算?.filter(
+-    (s) =>
+-      !决策对照?.some((d) => d.来源?.[1] === s.id && d.同一行相反排序?.length),
+-  );
+-  return { ...rest, 隔离复算: residual, 决策对照, 支持变动, 语义绑定 };
+-}
+--- a/server/revision.js
++++ /dev/null
+@@ -1,322 +0,0 @@
+-import { execFile } from "node:child_process";
+-import { fileURLToPath } from "node:url";
+-import fs from "node:fs";
+-import { join } from "node:path";
+-import { digest, files } from "./workspace.js";
+-import { latest } from "./domain.js";
+-import { worldView } from "./worlds.js";
+-import { z } from "zod";
+-export const features = { projection: true, beliefs: true, semantics: true };
+-const parser = fileURLToPath(new URL("./lineage.py", import.meta.url));
+-const python = fileURLToPath(
+-  new URL("../.compute/bin/python", import.meta.url),
+-);
+-const definition = z.strictObject({
+-  calculation: z.string().regex(/^K\d+$/),
+-  symbol: z.string().regex(/^[a-zA-Z_]\w*$/),
+-  meaning: z.string().min(1).max(250),
+-  unit: z.string().min(1).max(60),
+-  subject: z.string().max(160).optional(),
+-  condition: z.string().max(200).optional(),
+-  horizon: z.string().max(80).optional(),
+-  bounds: z.tuple([z.number(), z.number()]).optional(),
+-  origin: z.string().max(160).optional(),
+-});
+-export function parseScript(command) {
+-  const m = command.match(
+-    /^python(?:3)?\s+(?:-\s+)?<<\s*'([A-Za-z_]\w*)'\s*\n([\s\S]*)\n\1\s*$/,
+-  );
+-  if (!m || m[2].length > 65535)
+-    return Promise.resolve({ status: "unsupported" });
+-  return new Promise((resolve) => {
+-    const p = execFile(
+-      fs.existsSync(python) ? python : "python3",
+-      ["-I", "-S", parser],
+-      { timeout: 1800, maxBuffer: 256000 },
+-      (err, out) => {
+-        try {
+-          if (!err) return resolve({ ...JSON.parse(out), status: "parsed" });
+-        } catch {}
+-        resolve({ status: "unparsed" });
+-      },
+-    );
+-    p.stdin.on("error", () => {});
+-    p.stdin.end(m[2]);
+-  });
+-}
+-const hash = (x) => digest(JSON.stringify(x));
+-export async function registry(work, t) {
+-  const cache = (t.lineage ??= {});
+-  for (const c of t.calculations.filter((c) => !c.error).slice(-32)) {
+-    if (cache[c.id]?.hash === digest(c.command)) continue;
+-    cache[c.id] = {
+-      hash: digest(c.command),
+-      ...(await parseScript(c.command)),
+-    };
+-  }
+-  const defs = new Map(),
+-    errors = [];
+-  for (const { name, size } of files(work)
+-    .filter((f) => /^hypotheses\/.*\.variables\.json$/.test(f.name))
+-    .slice(0, 16)) {
+-    try {
+-      if (size > 32768) throw Error("文件超限");
+-      const items = z
+-        .array(definition)
+-        .max(96)
+-        .parse(JSON.parse(fs.readFileSync(join(work, name), "utf8")));
+-      for (const d of items) {
+-        const k = d.calculation + "." + d.symbol;
+-        if (defs.has(k)) {
+-          defs.set(k, null);
+-          errors.push(k + " 定义冲突");
+-          continue;
+-        }
+-        if (d.bounds && d.bounds[0] > d.bounds[1]) {
+-          errors.push(k + " 范围错误");
+-          continue;
+-        }
+-        defs.set(k, d);
+-      }
+-    } catch {
+-      errors.push(name + " 格式无效");
+-    }
+-  }
+-  const vars = [];
+-  for (const [id, s] of Object.entries(cache)) {
+-    for (const b of s.bindings || []) {
+-      const key = id + "." + b.name;
+-      const def = defs.get(key);
+-      const uid = hash([s.hash, key, b.line, b.expr, def]).slice(0, 20);
+-      const issue =
+-        def?.bounds &&
+-        b.literal != null &&
+-        (b.literal < def.bounds[0] || b.literal > def.bounds[1])
+-          ? "常量越界"
+-          : undefined;
+-      vars.push({ id: key, uid, ...b, def, issue });
+-    }
+-  }
+-  for (const k of defs.keys())
+-    if (!vars.some((v) => v.id === k)) errors.push(k + " 未匹配赋值");
+-  return { vars, errors };
+-}
+-export function semantics(t, reg) {
+-  const bindings = [];
+-  for (const m of worldView(t).filter((m) => m.variable && m.conflict)) {
+-    const src = t.lineage?.[m.id],
+-      tables = src?.tables || [];
+-    const vars = reg.vars.filter((v) => v.id.startsWith(m.id + "."));
+-    const fixed = vars
+-      .filter((v) => v.name !== m.variable && v.literal != null)
+-      .map((v) => [v.name, v.literal]);
+-    const witnesses = [];
+-    for (const r of m.rows) {
+-      const matching = tables.filter(
+-        (tab) =>
+-          tab.denominator === r.denominator && tab.values.includes(r.index),
+-      );
+-      if (matching.length !== 1) continue;
+-      const tab = matching[0];
+-      const target = vars.filter((v) => v.name === m.variable);
+-      if (target.length !== 1 || target[0].literal !== m.mean) continue;
+-      witnesses.push({
+-        固定输入: { [tab.index]: r.index },
+-        变化输入: { [m.variable]: m.submeans },
+-        输出: tab.output,
+-        取值: r.conditional,
+-        比较: [r.denominator, r.reference],
+-        差额: r.margins,
+-      });
+-    }
+-    if (witnesses.length)
+-      bindings.push({
+-        计算: m.id,
+-        变量版本: vars
+-          .slice(0, 16)
+-          .map((v) => [v.name, v.uid, v.expr, v.def?.meaning, v.def?.unit]),
+-        固定常量: fixed,
+-        反转见证: witnesses.slice(0, 6),
+-        约束: "仅保持等人数混合均值，未认证现实分布",
+-        关联: m.affected.map((x) => x[0]),
+-      });
+-  }
+-  return bindings;
+-}
+-export function support(t) {
+-  const claims = latest(t.claims),
+-    sources = latest(t.sources),
+-    worlds = worldView(t);
+-  const map = new Map(claims.map((c) => [c.id, c]));
+-  const rows = claims.map((c) => {
+-    const paths = [],
+-      seen = new Set(),
+-      todo = [[c.id]];
+-    while (todo.length) {
+-      const path = todo.shift(),
+-        id = path.at(-1);
+-      if (seen.has(id)) continue;
+-      seen.add(id);
+-      const x = map.get(id);
+-      if (!x || x.state === "撤回") {
+-        paths.push({ path, type: x ? "撤回" : "缺少判断" });
+-        continue;
+-      }
+-      for (const w of worlds) {
+-        if (w.error) continue;
+-        const rules = w.tests?.filter((r) => r.claim === id);
+-        if (rules?.length) {
+-          for (const rule of rules)
+-            if (rule.version === x.version && rule.witness)
+-              paths.push({
+-                path,
+-                type: "域内充分条件被反例否定",
+-                experiment: w.id,
+-                version: w.version,
+-                rule,
+-              });
+-          continue;
+-        }
+-        if (!w.conflict) continue;
+-        if (
+-          !(x.calculations || []).includes(w.id) &&
+-          !w.spec?.claims?.includes(id) &&
+-          !w.spec?.calculations?.some((k) => x.calculations?.includes(k))
+-        )
+-          continue;
+-        paths.push({
+-          path,
+-          type: w.variable ? "均值情景排序变化" : "声明域无共同最优",
+-          experiment: w.id,
+-          variable: w.variable,
+-          version: w.version,
+-        });
+-      }
+-      for (const src of x.support || [])
+-        if (!sources.some((s) => s.id === src && s.verified))
+-          paths.push({ path, type: "引文未匹配", source: src });
+-      for (const dep of x.depends || [])
+-        if (!seen.has(dep)) todo.push([...path, dep]);
+-    }
+-    const active = c.state !== "撤回";
+-    const status = !active
+-      ? "已撤回"
+-      : paths.some((p) => p.rule)
+-        ? "依赖链中存在域内反例"
+-        : paths.some((p) => p.experiment)
+-          ? "关联计算存在相反排序"
+-          : paths.length
+-            ? "依据有缺口"
+-            : "未发现支持变化";
+-    return {
+-      id: c.id,
+-      version: c.version,
+-      status,
+-      paths,
+-      text: c.text,
+-      support: c.support,
+-      against: c.against,
+-      depends: c.depends,
+-      assumptions: c.assumptions,
+-      calculations: c.calculations,
+-    };
+-  });
+-  return rows;
+-}
+-export async function updateRevision(work, t) {
+-  const reg = features.semantics ? await registry(work, t) : undefined;
+-  const bindings = reg ? semantics(t, reg) : [];
+-  const rules = reg
+-    ? (t.worlds || []).flatMap((w) =>
+-        (w.tests || []).map((test) => ({
+-          ...test,
+-          model: w.id,
+-          current: latest(t.claims).some(
+-            (c) => c.id === test.claim && c.version === test.version,
+-          ),
+-        })),
+-      )
+-    : [];
+-  const beliefs = features.beliefs ? support(t) : [];
+-  const state = { reg, bindings, beliefs, rules };
+-  const id = hash(state);
+-  if (t.revision?.id === id) return false;
+-  const old = t.revision;
+-  const changes = beliefs
+-    .filter(
+-      (c) => hash(c) !== hash(old?.beliefs.find((x) => x.id === c.id) || null),
+-    )
+-    .map((c) => ({
+-      id: c.id,
+-      before: old?.beliefs.find((x) => x.id === c.id)?.status,
+-      after: c.status,
+-      version: c.version,
+-    }));
+-  const previous = old?.reg?.vars || [];
+-  const changedVariables = previous.filter(
+-    (v) => !reg?.vars.some((x) => x.uid === v.uid),
+-  );
+-  t.revision = { ...state, id, changes };
+-  (t.revisionLog ??= []).push({
+-    id,
+-    time: Date.now(),
+-    changes,
+-    changedVariables,
+-  });
+-  t.revisionLog = t.revisionLog.slice(-64);
+-  return true;
+-}
+-export function viewRevision(t) {
+-  const r = t.revision;
+-  if (!r) return {};
+-  const changes = r.beliefs
+-    .filter((c) => c.status !== "未发现支持变化" && c.status !== "已撤回")
+-    .sort(
+-      (a, b) =>
+-        Number(b.paths.some((p) => p.experiment)) -
+-        Number(a.paths.some((p) => p.experiment)),
+-    );
+-  const refs = new Set(
+-    changes.flatMap((c) => [...(c.support || []), ...(c.against || [])]),
+-  );
+-  const files = Object.fromEntries(
+-    (t.library || []).map((s) => [s.url, s.path]),
+-  );
+-  return {
+-    focus: features.projection
+-      ? {
+-          files,
+-          refs: latest(t.sources)
+-            .filter((s) => refs.has(s.id))
+-            .flatMap((s) => [files[s.url], s.quote])
+-            .filter(Boolean),
+-        }
+-      : undefined,
+-    data: {
+-      ...(features.beliefs && changes.length
+-        ? {
+-            支持变动: changes
+-              .slice(0, 8)
+-              .map((c) => ({
+-                判断: c.id,
+-                当前文本: c.text.slice(0, 180),
+-                版本: c.version,
+-                依据状态: c.status,
+-                路径: c.paths.slice(0, 4),
+-                仍有引文: c.support?.filter((k) =>
+-                  latest(t.sources).some((s) => s.id === k && s.verified),
+-                ),
+-              })),
+-          }
+-        : {}),
+-      ...(r.rules?.length
+-        ? { 命题检验: r.rules.filter((x) => x.current).slice(0, 6) }
+-        : {}),
+-      ...(r.bindings.length ? { 语义绑定: r.bindings.slice(-3) } : {}),
+-      ...(r.reg?.errors.length ? { 定义异常: r.reg.errors.slice(0, 6) } : {}),
+-      ...(r.reg?.vars.some((v) => v.def)
+-        ? { 显式变量: r.reg.vars.filter((v) => v.def).slice(-12) }
+-        : {}),
+-    },
+-  };
+-}
+--- a/server/worlds.js
++++ b/server/worlds.js
+@@ -28,17 +28,6 @@
+   assumptions: z.array(z.string().max(240)).max(20).default([]),
+   probabilities: z.array(num.nonnegative()).max(8192).optional(),
+   claims: z.array(key).max(32).default([]),
+-  rules: z
+-    .array(
+-      z.strictObject({
+-        claim: key,
+-        version: z.number().int().positive(),
+-        when: z.array(constraint).max(12),
+-        winner: key,
+-      }),
+-    )
+-    .max(12)
+-    .optional(),
+   calculations: z.array(key).max(32).default([]),
+ });
+ export const format = {
+@@ -170,31 +159,7 @@
+     rows.push({ x, checks, payoffs, winners: winners(payoffs) });
+   }
+   if (!rows.length) throw Error("声明的有限域内无可行组合");
+-  const tests = s.rules?.map((rule) => {
+-    if (
+-      !Object.hasOwn(s.actions, rule.winner) ||
+-      rule.when.some((c) =>
+-        Object.keys(c.terms).some((k) => !Object.hasOwn(s.domains, k)),
+-      )
+-    )
+-      throw Error("命题引用未知选项或变量");
+-    const applicable = rows.filter((r) =>
+-      rule.when.every((c) => pass(value(c, r.x), c)),
+-    );
+-    const witness = applicable.find((r) => !r.winners.includes(rule.winner));
+-    return {
+-      ...rule,
+-      applicable: applicable.length,
+-      witness,
+-      status: witness
+-        ? "域内反例"
+-        : applicable.length
+-          ? "域内成立"
+-          : "前件无解",
+-    };
+-  });
+   return {
+-    tests,
+     title: s.title,
+     spec: s,
+     count,

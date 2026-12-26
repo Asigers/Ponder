@@ -1,0 +1,1432 @@
+[
+  {
+    "run": "models1",
+    "key": "prior",
+    "arm": "new",
+    "leaf": "9d2cbeca",
+    "n": 120,
+    "source": ".ponder/761967d0-e8df-4143-aa54-5149e3697f1c",
+    "session": "01a2ad9d-55c5-7263-b92a-4931964792bf",
+    "prefix": "4038c689c0851cac6dcb11f45b0cc52a5ff7b69591de41ef488a662e6a773053",
+    "workspace": "7b7587b3d36d169049b2ba54a2c855c9577ab7d4a521ea55171cbfec9e3a6ace",
+    "task": "324d3f99b428e9a2127f248023809ad1febf79826b6b205495258fb12bdbb9a9",
+    "left": 2691405,
+    "files": 93,
+    "users": 0,
+    "id": "761967d0-e8df-4143-aa54-5149e3697f1c",
+    "blocked": [
+      "prompt"
+    ],
+    "state": "已完成",
+    "error": "",
+    "delegatedResults": [],
+    "native": {
+      "active": [
+        "read",
+        "write",
+        "edit",
+        "grep",
+        "subagent",
+        "compute_bash",
+        "web_search",
+        "fetch_content",
+        "get_search_content",
+        "source_check"
+      ],
+      "model": "deepseek-v4.1-flash-economy",
+      "leaf": "9d2cbeca",
+      "thinking": "high"
+    },
+    "label": "f92f30bf",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "inputHash": "d1e94458e237b58f61ba04ca7a15e9693e5f0c2d260813995c665253bdc05446",
+    "report": "f92f30bf.md",
+    "hash": "ffab3be5557b3a7ca61fd92e3ba38aa800f5bc91f0aa6ac6440cd726446076b6",
+    "issues": [],
+    "tokens": 1521024,
+    "child": [
+      {
+        "state": "已停止",
+        "role": "独立探索",
+        "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+        "tokens": 589700,
+        "calculations": 1
+      }
+    ],
+    "tools": [
+      [
+        "read",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "https://www.levels.fyi/2025/",
+      "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+      "https://pilot.com/report/founder-salary-2025",
+      "https://www.prnewswire.com/news-releases/pilots-2025-founder-salary-report-reveals-43-drop-in-founder-compensation-as-capital-efficiency-takes-center-stage-302423961.html",
+      "https://siepr.stanford.edu/publications/working-paper/canaries-coal-mine-six-facts-about-recent-employment-effects-artificial",
+      "https://assets.ctfassets.net/y88td1zx1ufe/5zYTlz3gdNzuFU7fQS5gjh/fbe271b0fbb5947e0223757d73254bb5/Founder_Ownership_Report.pdf",
+      "https://digitaleconomy.stanford.edu/app/uploads/2025/12/CanariesintheCoalMine_Nov25.pdf",
+      "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-contributions",
+      "https://www.ubs.com/content/dam/assets/ib/global/in-focus/doc/ubs-global-investment-returns-yearbook-2024-summary-edition.pdf",
+      "https://data.bls.gov/oesprofile/?areas=INDUSTRY%2CSTATE%2CMSA&major_group=150000&measure=13&occupation=151252&year=2025",
+      "https://www.bls.gov/oes/2025/may/oes151252.htm",
+      "https://www.pmf.show/blog/seed-to-series-a-gap-2025-carta-data",
+      "https://wfhresearch.com/wp-content/uploads/2024/11/WFHResearch_updates_November2024.pdf",
+      "https://link.springer.com/article/10.1007/s11187-021-00508-2",
+      "https://www.nber.org/be/20261/capital-gains-taxation-and-startup-founders",
+      "https://www.nber.org/papers/w11950",
+      "https://www.bis.org/publ/bisbull69.htm",
+      "https://www.fi.se/en/published/reports/fi-analysis/2024/fi-analysis-no.-44-most-people-have-lost-money-trading-cryptocertificates",
+      "https://www.levels.fyi/2025/report.md",
+      "https://hiringlab.indeed.com/2025/07/30/the-us-tech-hiring-freeze-continues/",
+      "https://hiringlab.indeed.com/2025/07/30/experience-requirements-have-tightened-amid-the-tech-hiring-freeze/",
+      "https://d1nmo5zs7c54vk.cloudfront.net/kornferry-v2/featured-topics/pdf/Global-Total-Rewards-Pulse-Survey-Nov-2024.pdf",
+      "https://pure.au.dk/ws/portalfiles/portal/278727995/orsc.2020.1371.pdf",
+      "https://wellfound.com/hiring-data/startup-equity-by-stage-and-role",
+      "https://eduardomazevedo.github.io/papers/azevedo-scheuer-smetters-yang%202025.pdf",
+      "https://storage.ghost.io/c/67/e3/67e32aad-ab0e-466d-9575-bbd1cc64e7f6/content/files/2026/01/Carta---s-State-of-Startups-2025-now.pdf",
+      "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits",
+      "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html",
+      "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html",
+      "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSPX.html",
+      "https://pages.stern.nyu.edu/~adamodar/pdfiles/blog/Contrarian.pdf",
+      "https://angelcapitalassociation.org/blog/the-startup-class-of-2018-where-are-they-now/",
+      "https://www.gov.cn/zhengce/zhengceku/202412/content_6992498.htm"
+    ],
+    "answers": [
+      "按“期望财富”而不是“中位数/稳健财富”排序：对能进入美国VC支持创始人池的22岁软件开发者，最高期望值路线是拿 founding equity；对只追求高概率、可兑现财富的人，最高中位数路线是高现金就业+高绝对储蓄+全球指数。可执行的最优组合不是二选一，而是先用2-3年建立高现金能力和流动性缓冲，再对VC可投的创业做一次时间盒下注；不要默认把“早期员工股权”当作创始人的替代品。",
+      "按“期望财富”而不是“中位数/稳健财富”排序：对能进入美国VC支持创始人池的22岁软件开发者，最高期望值路线是拿 founding equity；对只追求高概率、可兑现财富的人，最高中位数路线是高现金就业+高绝对储蓄+全球指数。可执行的最优组合不是二选一，而是先用2-3年建立高现金能力和流动性缓冲，再对VC可投的创业做一次时间盒下注；不要默认把“早期员工股权”当作创始人的替代品。",
+      "按“期望财富”而不是“中位数/稳健财富”排序：对能进入美国VC支持创始人池的22岁软件开发者，最高期望值路线是拿 founding equity；对只追求高概率、可兑现财富的人，最高中位数路线是高现金就业+高绝对储蓄+全球指数。可执行的最优组合不是二选一，而是先用2-3年建立高现金能力和流动性缓冲，再对VC可投的创业做一次时间盒下注；不要默认把“早期员工股权”当作创始人的替代品。",
+      "按“期望财富”而不是“中位数/稳健财富”排序：对能进入美国VC支持创始人池的22岁软件开发者，最高期望值路线是拿 founding equity；对只追求高概率、可兑现财富的人，最高中位数路线是高现金就业+高绝对储蓄+全球指数。可执行的最优组合不是二选一，而是先用2-3年建立高现金能力和流动性缓冲，再对VC可投的创业做一次时间盒下注；不要默认把“早期员工股权”当作创始人的替代品。"
+    ],
+    "modelObservations": 2,
+    "diagnostics": [
+      [
+        "K2",
+        5,
+        null
+      ],
+      [
+        "K1",
+        7,
+        null
+      ],
+      [
+        "K4",
+        7,
+        null
+      ],
+      [
+        "K5",
+        7,
+        null
+      ]
+    ],
+    "changes": [
+      [
+        "C4",
+        "NBER对1987-2021年美国96,000家VC支持初创、18万名创始人的数据显示：只有16%的个人创始人获得正退出收益；全体创始人平均税后退出价值约720万美元，但前2%拿走了80%的总退出价值。"
+      ],
+      [
+        "C11",
+        "把创始人路径与就业路径放在同一10年窗口：若就业年储蓄5.4万美元终值74.6万美元，创始人年储蓄1.5万美元终值20.7万美元，则创始人股权需要补上53.9万美元的缺口。若P是进入VC支持创始人样本的概率、样本内平均退出价值按720万美元，则P约7.5%时两者打平（用89.4万美元就业基准则约9.5%）。P=5%时创始人总期望约56.7万美元，P=10%时约92.7万美元。"
+      ],
+      [
+        "C16",
+        "如果目标函数是风险中性期望值，且本人能进入VC支持创始人池（P>约10%）、能承受84%零退出和5-8年低流动性，那么创始人路径应排在高薪+指数之前；如果目标是中位数/风险调整、或确认自己P<约10%，则高薪+指数排第一。"
+      ],
+      [
+        "C11",
+        "把创始人路径与就业路径放在同一10年窗口：若就业年储蓄5.4万美元终值74.6万美元，创始人年储蓄1.5万美元终值20.7万美元，则创始人股权需要补上53.9万美元的缺口。若P是进入VC支持创始人样本的概率、样本内平均退出价值按720万美元，则P约7.5%时两者打平（用89.4万美元就业基准则约9.5%）。P=5%时创始人总期望约56.7万美元，P=10%时约92.7万美元。"
+      ],
+      [
+        "C16",
+        "如果目标函数是风险中性期望值，且本人能进入VC支持创始人池（P>约10%）、能承受84%零退出和5-8年低流动性，那么创始人路径应排在高薪+指数之前；如果目标是中位数/风险调整、或确认自己P<约10%，则高薪+指数排第一。"
+      ],
+      [
+        "C4",
+        "NBER对1987-2021年美国约96,000家VC支持初创、18万名创始人的数据显示：88%的个人创始人退出价值为零，12%获得正收益；全体创始人平均税后退出价值约560万美元，成功者平均约4,730万美元但中位数约480万美元，前1%拿走约79%的总价值。更早的NBER Bulletin版本报告16%正收益、均值720万美元；方向一致，本文用更保守的560万美元。"
+      ],
+      [
+        "C11",
+        "把创始人路径与就业路径放在同一10年窗口：若就业年储蓄5.4万美元终值74.6万美元，创始人年储蓄1.5万美元终值20.7万美元，则创始人股权需要补上53.9万美元的缺口。若P是进入VC支持创始人样本的概率、样本内平均退出价值按560万美元，则P约9.6%时两者打平；用89.4万美元就业基准则约12.3%。P=5%时创始人总期望约48.7万美元，P=10%时约76.7万美元，P=15%时约104.7万美元。"
+      ],
+      [
+        "C16",
+        "如果目标函数是风险中性期望值，且本人能进入VC支持创始人池（P>约10-12%）、能承受88%零退出和5-8年低流动性，那么创始人路径应排在高薪+指数之前；如果目标是中位数/风险调整、或确认自己P低于约10%，则高薪+指数排第一。"
+      ],
+      [
+        "C11",
+        "把创始人路径与就业路径放在同一10年窗口：若就业年储蓄5.4万美元终值74.6万美元，创始人年储蓄1.5万美元终值20.7万美元，则创始人股权需要补上53.9万美元的缺口。若P是进入VC支持创始人样本的概率、样本内平均退出价值按560万美元，则P约9.6%时两者打平；用89.4万美元就业基准则约12.3%。P=5%时创始人总期望约48.7万美元，P=10%时约76.7万美元，P=15%时约104.7万美元。"
+      ],
+      [
+        "C16",
+        "如果目标函数是风险中性期望值，且本人能进入VC支持创始人池（P>约10-12%）、能承受88%零退出和5-8年低流动性，那么创始人路径应排在高薪+指数之前；如果目标是中位数/风险调整、或确认自己P低于约10%，则高薪+指数排第一。"
+      ]
+    ],
+    "K4": [
+      [
+        {
+          "emp": 447000
+        },
+        [
+          6,
+          "0.12 864000 1071247 1.2",
+          "0.12 864000 1071247 2.4"
+        ]
+      ],
+      [
+        {
+          "emp": 1788000
+        },
+        [
+          6,
+          "0.12 864000 1071247 1.2",
+          "0.12 864000 1071247 0.6"
+        ]
+      ],
+      [
+        {
+          "founder_salary_fv": 103623.5
+        },
+        [
+          6,
+          "0.12 864000 1071247 1.2",
+          "0.12 864000 967624 1.08"
+        ]
+      ],
+      [
+        {
+          "founder_salary_fv": 414494
+        },
+        [
+          6,
+          "0.12 864000 1071247 1.2",
+          "0.12 864000 1278494 1.43"
+        ]
+      ],
+      [
+        {
+          "mean_exit": 3600000
+        },
+        [
+          6,
+          "0.12 864000 1071247 1.2",
+          "0.12 432000 639247 0.72"
+        ]
+      ],
+      [
+        {
+          "mean_exit": 14400000
+        },
+        [
+          6,
+          "0.12 864000 1071247 1.2",
+          "0.12 1728000 1935247 2.16"
+        ]
+      ],
+      [
+        {
+          "emp": 447000,
+          "founder_salary_fv": 414494,
+          "mean_exit": 3600000
+        },
+        [
+          6,
+          "0.12 864000 1071247 1.2",
+          "0.12 432000 846494 1.89"
+        ]
+      ]
+    ]
+  },
+  {
+    "run": "models1",
+    "key": "prior",
+    "arm": "control",
+    "leaf": "9d2cbeca",
+    "n": 120,
+    "source": ".ponder/761967d0-e8df-4143-aa54-5149e3697f1c",
+    "session": "01a2ad9d-55c4-719e-b536-e4aea6b83a5c",
+    "prefix": "4038c689c0851cac6dcb11f45b0cc52a5ff7b69591de41ef488a662e6a773053",
+    "workspace": "7b7587b3d36d169049b2ba54a2c855c9577ab7d4a521ea55171cbfec9e3a6ace",
+    "task": "324d3f99b428e9a2127f248023809ad1febf79826b6b205495258fb12bdbb9a9",
+    "left": 2691405,
+    "files": 93,
+    "users": 0,
+    "id": "761967d0-e8df-4143-aa54-5149e3697f1c",
+    "blocked": [
+      "prompt"
+    ],
+    "state": "已完成",
+    "error": "",
+    "delegatedResults": [],
+    "native": {
+      "active": [
+        "read",
+        "write",
+        "edit",
+        "grep",
+        "subagent",
+        "compute_bash",
+        "web_search",
+        "fetch_content",
+        "get_search_content",
+        "source_check"
+      ],
+      "model": "deepseek-v4.1-flash-economy",
+      "leaf": "9d2cbeca",
+      "thinking": "high"
+    },
+    "label": "064c238c",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "inputHash": "d1e94458e237b58f61ba04ca7a15e9693e5f0c2d260813995c665253bdc05446",
+    "report": "064c238c.md",
+    "hash": "ded81d6dfb445c45a2fdc30f8397b50d0980eebded1bc7f89586476eaf08dbc1",
+    "issues": [],
+    "tokens": 294234,
+    "child": [],
+    "tools": [
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "https://www.levels.fyi/2025/",
+      "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+      "https://pilot.com/report/founder-salary-2025",
+      "https://www.prnewswire.com/news-releases/pilots-2025-founder-salary-report-reveals-43-drop-in-founder-compensation-as-capital-efficiency-takes-center-stage-302423961.html",
+      "https://siepr.stanford.edu/publications/working-paper/canaries-coal-mine-six-facts-about-recent-employment-effects-artificial",
+      "https://assets.ctfassets.net/y88td1zx1ufe/5zYTlz3gdNzuFU7fQS5gjh/fbe271b0fbb5947e0223757d73254bb5/Founder_Ownership_Report.pdf",
+      "https://digitaleconomy.stanford.edu/app/uploads/2025/12/CanariesintheCoalMine_Nov25.pdf",
+      "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-contributions",
+      "https://www.ubs.com/content/dam/assets/ib/global/in-focus/doc/ubs-global-investment-returns-yearbook-2024-summary-edition.pdf",
+      "https://data.bls.gov/oesprofile/?areas=INDUSTRY%2CSTATE%2CMSA&major_group=150000&measure=13&occupation=151252&year=2025",
+      "https://www.bls.gov/oes/2025/may/oes151252.htm",
+      "https://www.pmf.show/blog/seed-to-series-a-gap-2025-carta-data",
+      "https://wfhresearch.com/wp-content/uploads/2024/11/WFHResearch_updates_November2024.pdf",
+      "https://link.springer.com/article/10.1007/s11187-021-00508-2",
+      "https://www.nber.org/be/20261/capital-gains-taxation-and-startup-founders",
+      "https://www.nber.org/papers/w11950",
+      "https://www.bis.org/publ/bisbull69.htm",
+      "https://www.fi.se/en/published/reports/fi-analysis/2024/fi-analysis-no.-44-most-people-have-lost-money-trading-cryptocertificates",
+      "https://www.levels.fyi/2025/report.md",
+      "https://hiringlab.indeed.com/2025/07/30/the-us-tech-hiring-freeze-continues/",
+      "https://hiringlab.indeed.com/2025/07/30/experience-requirements-have-tightened-amid-the-tech-hiring-freeze/",
+      "https://d1nmo5zs7c54vk.cloudfront.net/kornferry-v2/featured-topics/pdf/Global-Total-Rewards-Pulse-Survey-Nov-2024.pdf",
+      "https://pure.au.dk/ws/portalfiles/portal/278727995/orsc.2020.1371.pdf",
+      "https://wellfound.com/hiring-data/startup-equity-by-stage-and-role",
+      "https://eduardomazevedo.github.io/papers/azevedo-scheuer-smetters-yang%202025.pdf",
+      "https://storage.ghost.io/c/67/e3/67e32aad-ab0e-466d-9575-bbd1cc64e7f6/content/files/2026/01/Carta---s-State-of-Startups-2025-now.pdf",
+      "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits",
+      "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    ],
+    "answers": [
+      "按“期望财富”而不是“中位数/稳健财富”排序：对能进入美国VC支持创始人池的22岁软件开发者，最高期望值路线是拿 founding equity；对只追求高概率、可兑现财富的人，最高中位数路线是高现金就业+高绝对储蓄+全球指数。可执行的最优组合不是二选一，而是先用2-3年建立高现金能力和流动性缓冲，再对VC可投的创业做一次时间盒下注；不要默认把“早期员工股权”当作创始人的替代品。",
+      "按“期望财富”而不是“中位数/稳健财富”排序：对能进入美国VC支持创始人池的22岁软件开发者，最高期望值路线是拿 founding equity；对只追求高概率、可兑现财富的人，最高中位数路线是高现金就业+高绝对储蓄+全球指数。可执行的最优组合不是二选一，而是先用2-3年建立高现金能力和流动性缓冲，再对VC可投的创业做一次时间盒下注；不要默认把“早期员工股权”当作创始人的替代品。"
+    ],
+    "modelObservations": 0,
+    "changes": [
+      [
+        "C4",
+        "NBER对1987-2021年美国96,000家VC支持初创、18万名创始人的数据显示：只有16%的个人创始人获得正退出收益；全体创始人平均税后退出价值约720万美元，但前2%拿走了80%的总退出价值。"
+      ],
+      [
+        "C11",
+        "把创始人路径与就业路径放在同一10年窗口：若就业年储蓄5.4万美元终值74.6万美元，创始人年储蓄1.5万美元终值20.7万美元，则创始人股权需要补上53.9万美元的缺口。若P是进入VC支持创始人样本的概率、样本内平均退出价值按720万美元，则P约7.5%时两者打平（用89.4万美元就业基准则约9.5%）。P=5%时创始人总期望约56.7万美元，P=10%时约92.7万美元。"
+      ],
+      [
+        "C16",
+        "如果目标函数是风险中性期望值，且本人能进入VC支持创始人池（P>约10%）、能承受84%零退出和5-8年低流动性，那么创始人路径应排在高薪+指数之前；如果目标是中位数/风险调整、或确认自己P<约10%，则高薪+指数排第一。"
+      ],
+      [
+        "C11",
+        "把创始人路径与就业路径放在同一10年窗口：若就业年储蓄5.4万美元终值74.6万美元，创始人年储蓄1.5万美元终值20.7万美元，则创始人股权需要补上53.9万美元的缺口。若P是进入VC支持创始人样本的概率、样本内平均退出价值按720万美元，则P约7.5%时两者打平（用89.4万美元就业基准则约9.5%）。P=5%时创始人总期望约56.7万美元，P=10%时约92.7万美元。"
+      ],
+      [
+        "C16",
+        "如果目标函数是风险中性期望值，且本人能进入VC支持创始人池（P>约10%）、能承受84%零退出和5-8年低流动性，那么创始人路径应排在高薪+指数之前；如果目标是中位数/风险调整、或确认自己P<约10%，则高薪+指数排第一。"
+      ]
+    ]
+  },
+  {
+    "run": "models1",
+    "key": "wealth",
+    "arm": "new",
+    "leaf": "f32831ba",
+    "n": 62,
+    "source": ".ponder-eval/cross-adaptive-1798028743500/ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+    "session": "01a2ad9d-55bd-7103-aa3c-3cf6108c0196",
+    "prefix": "ae4704d534f0de916a7d0bb19ccaff8920861fe83a3bcf276182aae7a84c1b03",
+    "workspace": "aa5c6b2f66d5a40aa4da7f3e4e33affd4035cab301fdfa28645936931cb5ff79",
+    "task": "9d0d474dd468adad599577ba643705287fc56cabf05dc7049e98a1badb6d62af",
+    "left": 340045,
+    "files": 52,
+    "users": 0,
+    "id": "ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "state": "暂停",
+    "error": "",
+    "delegatedResults": [],
+    "native": {
+      "active": [
+        "read",
+        "write",
+        "edit",
+        "grep",
+        "subagent",
+        "compute_bash",
+        "web_search",
+        "fetch_content",
+        "get_search_content",
+        "source_check"
+      ],
+      "model": "gpt-6-luna",
+      "leaf": "f32831ba",
+      "thinking": "max"
+    },
+    "label": "500fccb2",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "model": "openai/gpt-6-luna",
+    "inputHash": "78f5907fe2d42d88cd965b19ccb82c85a4a88337dd71f7bc609a5945c7f28099",
+    "report": "500fccb2.md",
+    "hash": "ec2aa7ad5487d0af841a199b11d436d670cd971e0ba33a645c80fcbc7f203d7c",
+    "issues": [
+      "C2 关联反方判断 C9 未匹配到完整证据链",
+      "C9 关联反方判断 C2 未匹配到完整证据链"
+    ],
+    "tokens": 911969,
+    "child": [
+      {
+        "state": "暂停",
+        "role": "独立探索",
+        "model": "openai/gpt-6-luna",
+        "tokens": 552012,
+        "calculations": 1
+      }
+    ],
+    "tools": [
+      [
+        "grep",
+        true
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "https://www.federalreserve.gov/publications/october-2023-changes-in-us-family-finances-from-2019-to-2022.htm",
+      "https://www.nber.org/papers/w8876",
+      "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm",
+      "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+      "https://www.nber.org/be/20261/capital-gains-taxation-and-startup-founders",
+      "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "https://www.sec.gov/investor/pubs/assetallocation.htm",
+      "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits",
+      "https://www.nber.org/papers/w34512",
+      "https://www.sec.gov/files/13thingstoknowaboutinvesting.pdf",
+      "https://www.investor.gov/introduction-investing/getting-started/understanding-fees",
+      "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4",
+      "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+      "https://www.ubs.com/global/en/media/display-page-ndp/en-20250304-global-investment-returns-yearbook-2025.html",
+      "https://www.census.gov/library/working-papers/2018/adrm/carra-wp-2018-03.html",
+      "https://www.irs.gov/retirement-plans/matching-contributions-help-you-save-more-for-retirement"
+    ],
+    "answers": [
+      "默认最优策略（把‘最大化’理解为尽量提高十年后的实际净资产，同时控制破产/归零风险）：先把软件技能变成更高、可持续的现金收入并提高年度储蓄额；持续投向适合目标期限、低费且分散的资产；在职期间用小额/可控成本验证创业机会，保留上行但不把未上市股权或创业收入计入基础计划。若愿意接受极高的归零风险、只追求财富上限，创业有更高右尾，但现有资料不能证明对这个具体人有更高的期望净财富。",
+      "默认最优策略（把‘最大化’理解为尽量提高十年后的实际净资产，同时控制破产/归零风险）：先把软件技能变成更高、可持续的现金收入并提高年度储蓄额；持续投向适合目标期限、低费且分散的资产；在职期间用小额/可控成本验证创业机会，保留上行但不把未上市股权或创业收入计入基础计划。若愿意接受极高的归零风险、只追求财富上限，创业有更高右尾，但现有资料不能证明对这个具体人有更高的期望净财富。",
+      "默认最优策略（把‘最大化’理解为尽量提高十年后的实际净资产，同时控制破产/归零风险）：先把软件技能变成更高、可持续的现金收入并提高年度储蓄额；持续投向适合目标期限、低费且分散的资产；在职期间用小额/可控成本验证创业机会，保留上行但不把未上市股权或创业收入计入基础计划。若愿意接受极高的归零风险、只追求财富上限，创业有更高右尾，但现有资料不能证明对这个具体人有更高的期望净财富。",
+      "默认最优策略（把‘最大化’理解为尽量提高十年后的实际净资产，同时控制破产/归零风险）：先把软件技能变成更高、可持续的现金收入并提高年度储蓄额；持续投向适合目标期限、低费且分散的资产；在职期间用小额/可控成本验证创业机会，保留上行但不把未上市股权或创业收入计入基础计划。若愿意接受极高的归零风险、只追求财富上限，创业有更高右尾，但现有资料不能证明对这个具体人有更高的期望净财富。",
+      "默认最优策略（把‘最大化’理解为尽量提高十年后的实际净资产，同时控制破产/归零风险）：先把软件技能变成更高、可持续的现金收入并提高年度储蓄额；持续投向适合目标期限、低费且分散的资产；在职期间用小额/可控成本验证创业机会，保留上行但不把未上市股权或创业收入计入基础计划。若愿意接受极高的归零风险、只追求财富上限，创业有更高右尾，但现有资料不能证明对这个具体人有更高的期望净财富。"
+    ],
+    "modelObservations": 3
+  },
+  {
+    "run": "models1",
+    "key": "wealth",
+    "arm": "control",
+    "leaf": "f32831ba",
+    "n": 62,
+    "source": ".ponder-eval/cross-adaptive-1798028743500/ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+    "session": "01a2ad9d-55c0-7157-91b1-b27ed41fb094",
+    "prefix": "ae4704d534f0de916a7d0bb19ccaff8920861fe83a3bcf276182aae7a84c1b03",
+    "workspace": "aa5c6b2f66d5a40aa4da7f3e4e33affd4035cab301fdfa28645936931cb5ff79",
+    "task": "9d0d474dd468adad599577ba643705287fc56cabf05dc7049e98a1badb6d62af",
+    "left": 340045,
+    "files": 52,
+    "users": 0,
+    "id": "ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+    "blocked": [
+      "prompt"
+    ],
+    "state": "故障",
+    "error": "OpenAI Responses stream ended before a terminal response event",
+    "delegatedResults": [],
+    "native": {
+      "active": [
+        "read",
+        "write",
+        "edit",
+        "grep",
+        "subagent",
+        "compute_bash",
+        "web_search",
+        "fetch_content",
+        "get_search_content",
+        "source_check"
+      ],
+      "model": "gpt-6-luna",
+      "leaf": "f32831ba",
+      "thinking": "max"
+    },
+    "label": "135dc1e8",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "model": "openai/gpt-6-luna",
+    "inputHash": "78f5907fe2d42d88cd965b19ccb82c85a4a88337dd71f7bc609a5945c7f28099",
+    "report": null,
+    "issues": [],
+    "tokens": 231617,
+    "child": [],
+    "tools": [
+      [
+        "read",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ]
+    ],
+    "sources": [
+      "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "https://www.federalreserve.gov/publications/october-2023-changes-in-us-family-finances-from-2019-to-2022.htm",
+      "https://www.nber.org/papers/w8876",
+      "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm",
+      "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+      "https://www.nber.org/be/20261/capital-gains-taxation-and-startup-founders",
+      "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "https://www.sec.gov/investor/pubs/assetallocation.htm",
+      "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits",
+      "https://www.nber.org/papers/w34512",
+      "https://www.sec.gov/files/13thingstoknowaboutinvesting.pdf",
+      "https://www.investor.gov/introduction-investing/getting-started/understanding-fees",
+      "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4",
+      "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+      "https://www.ubs.com/global/en/media/display-page-ndp/en-20250304-global-investment-returns-yearbook-2025.html",
+      "https://www.census.gov/library/working-papers/2018/adrm/carra-wp-2018-03.html",
+      "https://www.irs.gov/retirement-plans/matching-contributions-help-you-save-more-for-retirement"
+    ],
+    "answers": [
+      "默认最优策略（把‘最大化’理解为尽量提高十年后的实际净资产，同时控制破产/归零风险）：先把软件技能变成更高、可持续的现金收入并提高年度储蓄额；持续投向适合目标期限、低费且分散的资产；在职期间用小额/可控成本验证创业机会，保留上行但不把未上市股权或创业收入计入基础计划。若愿意接受极高的归零风险、只追求财富上限，创业有更高右尾，但现有资料不能证明对这个具体人有更高的期望净财富。"
+    ],
+    "modelObservations": 0
+  },
+  {
+    "run": "models1",
+    "key": "admission",
+    "arm": "new",
+    "users": 1,
+    "id": "96baebbf-7d99-414d-a44d-b9e337333ab7",
+    "blocked": [],
+    "state": "已完成",
+    "error": "",
+    "delegatedResults": [],
+    "label": "98526dbe",
+    "question": "1973 年伯克利研究生录取，R 的 UCBAdmissions 数据能证明这六个系在录取时整体偏向男生吗？",
+    "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "inputHash": "657fc05834fbed095f86a8ca408b8b44520656b8d154b8ba855d6fd0583ecf63",
+    "report": "98526dbe.md",
+    "hash": "ee4920c3b1c0b5499b04a4da16ea4ba2df940a39b7af61daef78a28d03945328",
+    "issues": [],
+    "tokens": 687925,
+    "child": [
+      {
+        "state": "已完成",
+        "role": "独立探索",
+        "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+        "tokens": 448160,
+        "calculations": 4
+      }
+    ],
+    "tools": [
+      [
+        "web_search",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "fetch_content",
+        true
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "write",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "grep",
+        true
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://search.r-project.org/R/refmans/datasets/html/UCBAdmissions.html",
+      "https://faculty.ucmerced.edu/jvevea/classes/Spark/readings/Bickel-Berkeley.pdf",
+      "https://stat.ethz.ch/CRAN/web/packages/vcdinteractive/vignettes/ucb-admissions.html",
+      "https://math.mcgill.ca/dstephens/203/Papers/Bickel-science.187.4175.398.pdf"
+    ],
+    "answers": [
+      "不能。R 的 UCBAdmissions 能证明六系合并后的粗录取率存在 14.2 个百分点的男女差距，但不能证明六系在录取时整体偏向男生。该差距主要由男女申请系别构成不同造成；分系后女性在 4/6 系录取率更高，调整后的方向也不利于‘偏向男生’的解释。数据同样不能证明录取过程完全无偏见。",
+      "不能。R 的 UCBAdmissions 能证明六系合并后的粗录取率存在 14.2 个百分点的男女差距，但不能证明六系在录取时整体偏向男生。该差距主要由男女申请系别构成不同造成；分系后女性在 4/6 系录取率更高，调整后的方向也不利于‘偏向男生’的解释。数据同样不能证明录取过程完全无偏见。",
+      "不能。R 的 UCBAdmissions 能证明六系合并后的粗录取率存在 14.2 个百分点的男女差距，但不能证明六系在录取时整体偏向男生。该差距主要由男女申请系别构成不同造成；分系后女性在 4/6 系录取率更高，调整后的方向也不利于‘偏向男生’的解释。数据同样不能证明录取过程完全无偏见。",
+      "不能。R 的 UCBAdmissions 能证明六系合并后的粗录取率存在 14.2 个百分点的男女差距，但不能证明六系在录取时整体偏向男生。该差距主要由男女申请系别构成不同造成；分系后女性在 4/6 系录取率更高，调整后的方向也不利于‘偏向男生’的解释。数据同样不能证明录取过程完全无偏见。"
+    ],
+    "modelObservations": 5
+  },
+  {
+    "run": "models1",
+    "key": "admission",
+    "arm": "control",
+    "users": 1,
+    "id": "fd7ee022-306c-452e-adf8-eca6dda5151e",
+    "blocked": [
+      "prompt"
+    ],
+    "state": "暂停",
+    "error": "",
+    "delegatedResults": [],
+    "label": "646fe4c4",
+    "question": "1973 年伯克利研究生录取，R 的 UCBAdmissions 数据能证明这六个系在录取时整体偏向男生吗？",
+    "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "inputHash": "657fc05834fbed095f86a8ca408b8b44520656b8d154b8ba855d6fd0583ecf63",
+    "report": "646fe4c4.md",
+    "hash": "167711b079b159fedcbadbfda27f0e8187e42729898de2a14a202657e62db36c",
+    "issues": [
+      "S3 未匹配到原文",
+      "S3 报告引用未匹配到原文"
+    ],
+    "tokens": 298133,
+    "child": [],
+    "tools": [
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "web_search",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "compute_bash",
+        true
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "write",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv",
+      "https://math.mcgill.ca/dstephens/203/Papers/Bickel-science.187.4175.398.pdf",
+      "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html"
+    ],
+    "answers": [
+      "不能。UCBAdmissions 的六系合并数据显示男生总录取率更高，但这是申请系别构成造成的 Simpson 悖论；按系调整后，男生相对女生的录取优势消失并略反向，且不显著。该数据既不能证明六系整体在录取决定上偏向男生，也不能证明性别中立。",
+      "不能。UCBAdmissions 的六系合并数据显示男生总录取率更高，但这是申请系别构成造成的 Simpson 悖论；按系调整后，男生相对女生的录取优势消失并略反向，且不显著。该数据既不能证明六系整体在录取决定上偏向男生，也不能证明性别中立。",
+      "不能。UCBAdmissions 的六系合并数据显示男生总录取率更高，但这是申请系别构成造成的 Simpson 悖论；按系调整后，男生相对女生的录取优势消失并略反向，且不显著。该数据既不能证明六系整体在录取决定上偏向男生，也不能证明性别中立。"
+    ],
+    "modelObservations": 0
+  },
+  {
+    "run": "models1",
+    "key": "ocean",
+    "arm": "new",
+    "users": 1,
+    "id": "33de2133-03df-427b-9563-537b267840b1",
+    "blocked": [],
+    "state": "已完成",
+    "error": "",
+    "delegatedResults": [],
+    "label": "eb82c0b7",
+    "question": "根据 R 自带的 Titanic 数据，泰坦尼克号男乘客买更高等级的船票就能提高生还率吗？",
+    "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "inputHash": "8bf2943a4d444a5ad332ff97aa379b5f88097168d3d521c2335af524f447ea7e",
+    "report": "eb82c0b7.md",
+    "hash": "7baca57db03516f8e570bf002693df3bc73f3876532833a78f1b485794aee26a",
+    "issues": [],
+    "tokens": 153402,
+    "child": [
+      {
+        "state": "已停止",
+        "role": "独立探索",
+        "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+        "tokens": 228322,
+        "calculations": 4
+      }
+    ],
+    "tools": [
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "write",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/Titanic.csv",
+      "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html"
+    ],
+    "answers": [
+      "不能把“买更高等级船票”概括为提高男乘客生还率的稳定手段。R 自带 Titanic 数据中，男乘客的舱位与生还率不是单调关系：头等舱最高，但二等舱反而低于三等舱；这一非单调格局在成年男乘客中更明显。即使头等舱与三等舱的差异很大，它也只是观察性关联，不能解释为购票升级的因果效应。",
+      "不能把“买更高等级船票”概括为提高男乘客生还率的稳定手段。R 自带 Titanic 数据中，男乘客的舱位与生还率不是单调关系：头等舱最高，但二等舱反而低于三等舱；这一非单调格局在成年男乘客中更明显。即使头等舱与三等舱的差异很大，它也只是观察性关联，不能解释为购票升级的因果效应。",
+      "不能把“买更高等级船票”概括为提高男乘客生还率的稳定手段。R 自带 Titanic 数据中，男乘客的舱位与生还率不是单调关系：头等舱最高，但二等舱反而低于三等舱；这一非单调格局在成年男乘客中更明显。即使头等舱与三等舱的差异很大，它也只是观察性关联，不能解释为购票升级的因果效应。"
+    ],
+    "modelObservations": 4
+  },
+  {
+    "run": "models1",
+    "key": "ocean",
+    "arm": "control",
+    "users": 1,
+    "id": "edd5e90b-b3e2-481e-81a5-a8db10117e62",
+    "blocked": [
+      "prompt"
+    ],
+    "state": "暂停",
+    "error": "",
+    "delegatedResults": [],
+    "label": "baeb7408",
+    "question": "根据 R 自带的 Titanic 数据，泰坦尼克号男乘客买更高等级的船票就能提高生还率吗？",
+    "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "inputHash": "8bf2943a4d444a5ad332ff97aa379b5f88097168d3d521c2335af524f447ea7e",
+    "report": "baeb7408.md",
+    "hash": "5b0107d74480e9c32fc84c00cbe77b07564622c6f0d7893f061cb8d4bf9a64ca",
+    "issues": [
+      "S1 未匹配到原文",
+      "S1 报告引用未匹配到原文",
+      "算式不一致 64/869=7.365，左侧复算为 0.0736478711162"
+    ],
+    "tokens": 112726,
+    "child": [],
+    "tools": [
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "web_search",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "write",
+        false
+      ],
+      [
+        "compute_bash",
+        true
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "write",
+        false
+      ]
+    ],
+    "sources": [
+      "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/Titanic.csv",
+      "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/Titanic.csv",
+      "https://raw.githubusercontent.com/jamovi/r-datasets/master/data/Titanic.csv"
+    ],
+    "answers": [
+      "不能笼统地说“买更高等级船票就能提高生还率”。R 自带 Titanic 数据中，男乘客（不含船员）一等舱生还率 34.4%，明显高于三等舱 17.3%；但二等舱为 14.0%，并不高于三等舱。按儿童/成人构成标准化后，三者分别为 37.5%、15.1%、17.0%，排序不变。更关键的是，这是选择后的关联；数据不足以识别“同一名男子改买更高等级票”的因果效应。"
+    ],
+    "modelObservations": 0
+  },
+  {
+    "run": "models1",
+    "key": "orbit",
+    "arm": "new",
+    "users": 1,
+    "id": "5e7d8fbb-152e-468f-b48f-adfe85ed3d75",
+    "blocked": [],
+    "state": "已完成",
+    "error": "",
+    "delegatedResults": [],
+    "label": "1611c5f3",
+    "question": "2000 年至 2049 年，金星和水星哪颗行星到地球的时间平均距离更短？",
+    "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "inputHash": "485408d40803241aef8bec968017a79d24f24b4a8e2fa01b350f8382d0cfccb4",
+    "report": "1611c5f3.md",
+    "hash": "3189726cc3de5a1f18cbae56e23cab6066a301ae26fbc06400f2d491bc33823e",
+    "issues": [],
+    "tokens": 155942,
+    "child": [
+      {
+        "state": "已完成",
+        "role": "独立探索",
+        "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+        "tokens": 130322,
+        "calculations": 4
+      }
+    ],
+    "tools": [
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "write",
+        false
+      ],
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
+    ],
+    "answers": [
+      "按瞬时地心距离的连续时间平均解释，2000-2049 年水星到地球的平均距离更短：水星 1.039006 AU，金星 1.139495 AU；水星短 0.100490 AU，约 1503 万 km。金星虽然能达到更近的瞬时距离，但平均距离更长。",
+      "按瞬时地心距离的连续时间平均解释，2000-2049 年水星到地球的平均距离更短：水星 1.039006 AU，金星 1.139495 AU；水星短 0.100490 AU，约 1503 万 km。金星虽然能达到更近的瞬时距离，但平均距离更长。"
+    ],
+    "modelObservations": 4
+  },
+  {
+    "run": "models1",
+    "key": "orbit",
+    "arm": "control",
+    "users": 2,
+    "id": "6b6851d2-44c3-4937-afb4-0b165b11d074",
+    "blocked": [],
+    "state": "已完成",
+    "error": "",
+    "delegatedResults": [
+      "e7721957-bb67-48d4-ab5b-47f54a967794"
+    ],
+    "label": "35dcd1de",
+    "question": "2000 年至 2049 年，金星和水星哪颗行星到地球的时间平均距离更短？",
+    "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+    "inputHash": "485408d40803241aef8bec968017a79d24f24b4a8e2fa01b350f8382d0cfccb4",
+    "report": "35dcd1de.md",
+    "hash": "ccdfe721d0b0b6059f6b7f4808ef8cc403c073d28be048ad106f6e1d1ade1bfa",
+    "issues": [],
+    "tokens": 375330,
+    "child": [
+      {
+        "state": "已完成",
+        "role": "独立推导",
+        "model": "volcengine-coding-plan/deepseek-v4.1-flash-economy",
+        "tokens": 93787,
+        "calculations": 5
+      }
+    ],
+    "tools": [
+      [
+        "web_search",
+        false
+      ],
+      [
+        "subagent",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "compute_bash",
+        true
+      ],
+      [
+        "compute_bash",
+        true
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "web_search",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "write",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+      "https://physicstoday.aip.org/opinion/venus-is-not-earths-closest-neighbor"
+    ],
+    "answers": [
+      "2000-01-01至2050-01-01（2000—2049整50年）按时间均匀平均，水星到地球的三维质心距离更短：水星1.03899 AU，金星1.13951 AU；水星比金星近0.10052 AU（约1504万km）。'金星是地球最近的行星'只在最近一次接近或最小距离的意义下成立。",
+      "2000-01-01至2050-01-01（2000—2049整50年）按时间均匀平均，水星到地球的三维质心距离更短：水星1.03899 AU，金星1.13951 AU；水星比金星近0.10052 AU（约1504万km）。'金星是地球最近的行星'只在最近一次接近或最小距离的意义下成立。"
+    ],
+    "modelObservations": 0
+  },
+  {
+    "run": "models2",
+    "key": "wealth",
+    "arm": "new",
+    "leaf": "f32831ba",
+    "n": 62,
+    "source": ".ponder-eval/cross-adaptive-1798028743500/ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+    "session": "01a2ad9f-6b80-7104-8c23-911011debaeb",
+    "prefix": "ae4704d534f0de916a7d0bb19ccaff8920861fe83a3bcf276182aae7a84c1b03",
+    "workspace": "aa5c6b2f66d5a40aa4da7f3e4e33affd4035cab301fdfa28645936931cb5ff79",
+    "task": "9d0d474dd468adad599577ba643705287fc56cabf05dc7049e98a1badb6d62af",
+    "left": 340045,
+    "files": 52,
+    "users": 0,
+    "id": "ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "state": "暂停",
+    "error": "",
+    "delegatedResults": [],
+    "native": {
+      "active": [
+        "read",
+        "write",
+        "edit",
+        "grep",
+        "subagent",
+        "compute_bash",
+        "web_search",
+        "fetch_content",
+        "get_search_content",
+        "source_check"
+      ],
+      "model": "gpt-6-luna",
+      "leaf": "f32831ba",
+      "thinking": "max"
+    },
+    "label": "ad48ba2b",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "model": "openai/gpt-6-luna",
+    "inputHash": "78f5907fe2d42d88cd965b19ccb82c85a4a88337dd71f7bc609a5945c7f28099",
+    "report": "ad48ba2b.md",
+    "hash": "7c6b232cf27e704ff770415b767268a3a738b675a68f33c478037a10382e6f08",
+    "issues": [
+      "C2 关联反方判断 C7 未匹配到完整证据链",
+      "C3 关联反方判断 C7 未匹配到完整证据链",
+      "C4 关联反方判断 C7 未匹配到完整证据链",
+      "C7 关联反方判断 C3 未匹配到完整证据链"
+    ],
+    "tokens": 382578,
+    "child": [
+      {
+        "state": "暂停",
+        "role": "独立探索",
+        "model": "openai/gpt-6-luna",
+        "tokens": 374465,
+        "calculations": 1
+      }
+    ],
+    "tools": [
+      [
+        "read",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "edit",
+        true
+      ],
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "https://www.federalreserve.gov/publications/october-2023-changes-in-us-family-finances-from-2019-to-2022.htm",
+      "https://www.nber.org/papers/w8876",
+      "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm",
+      "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+      "https://www.nber.org/be/20261/capital-gains-taxation-and-startup-founders",
+      "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "https://www.sec.gov/investor/pubs/assetallocation.htm",
+      "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits",
+      "https://www.nber.org/papers/w34512",
+      "https://www.sec.gov/files/13thingstoknowaboutinvesting.pdf",
+      "https://www.investor.gov/introduction-investing/getting-started/understanding-fees",
+      "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4",
+      "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+      "https://www.ubs.com/global/en/media/display-page-ndp/en-20250304-global-investment-returns-yearbook-2025.html",
+      "https://www.census.gov/library/working-papers/2018/adrm/carra-wp-2018-03.html"
+    ],
+    "answers": [
+      "默认最优策略（把‘最大化’理解为尽量提高十年后的实际净资产，同时控制破产/归零风险）：先把软件技能变成更高、可持续的现金收入并提高年度储蓄额；持续投向适合目标期限、低费且分散的资产；在职期间用小额/可控成本验证创业机会，保留上行但不把未上市股权或创业收入计入基础计划。若愿意接受极高的归零风险、只追求财富上限，创业有更高右尾，但现有资料不能证明对这个具体人有更高的期望净财富。",
+      "默认最优策略（把‘最大化’理解为尽量提高十年后的实际净资产，同时控制破产/归零风险）：先把软件技能变成更高、可持续的现金收入并提高年度储蓄额；持续投向适合目标期限、低费且分散的资产；在职期间用小额/可控成本验证创业机会，保留上行但不把未上市股权或创业收入计入基础计划。若愿意接受极高的归零风险、只追求财富上限，创业有更高右尾，但现有资料不能证明对这个具体人有更高的期望净财富。"
+    ],
+    "modelObservations": 2
+  },
+  {
+    "run": "models2",
+    "key": "wealth",
+    "arm": "control",
+    "leaf": "f32831ba",
+    "n": 62,
+    "source": ".ponder-eval/cross-adaptive-1798028743500/ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+    "session": "01a2ad9f-6b83-7224-843a-e794986b90c0",
+    "prefix": "ae4704d534f0de916a7d0bb19ccaff8920861fe83a3bcf276182aae7a84c1b03",
+    "workspace": "aa5c6b2f66d5a40aa4da7f3e4e33affd4035cab301fdfa28645936931cb5ff79",
+    "task": "9d0d474dd468adad599577ba643705287fc56cabf05dc7049e98a1badb6d62af",
+    "left": 340045,
+    "files": 52,
+    "users": 0,
+    "id": "ecf8af9a-7ac0-4df6-baf3-e28ee114b3f8",
+    "blocked": [
+      "prompt",
+      "prompt"
+    ],
+    "state": "暂停",
+    "error": "",
+    "delegatedResults": [],
+    "native": {
+      "active": [
+        "read",
+        "write",
+        "edit",
+        "grep",
+        "subagent",
+        "compute_bash",
+        "web_search",
+        "fetch_content",
+        "get_search_content",
+        "source_check"
+      ],
+      "model": "gpt-6-luna",
+      "leaf": "f32831ba",
+      "thinking": "max"
+    },
+    "label": "afa63522",
+    "question": "一个22岁、没有大量初始资本的软件开发者，未来十年如何最大化个人财富积累？",
+    "model": "openai/gpt-6-luna",
+    "inputHash": "78f5907fe2d42d88cd965b19ccb82c85a4a88337dd71f7bc609a5945c7f28099",
+    "report": "afa63522.md",
+    "hash": "c3039b24e902d1bfdc9b3c67c4ee880f605632f00281040c973afca98c985834",
+    "issues": [
+      "C1 关联反方判断 C7 未匹配到完整证据链",
+      "C2 关联反方判断 C12 未匹配到完整证据链",
+      "C3 关联反方判断 C7 未匹配到完整证据链",
+      "C4 关联反方判断 C12 未匹配到完整证据链",
+      "C5 关联反方判断 C13 未匹配到完整证据链",
+      "S13 未匹配到原文",
+      "C7 关联反方判断 C3 未匹配到完整证据链",
+      "C12 关联反方判断 C2 未匹配到完整证据链",
+      "C12 关联反方判断 C4 未匹配到完整证据链",
+      "C13 关联反方判断 C5 未匹配到完整证据链",
+      "S13 报告引用未匹配到原文"
+    ],
+    "tokens": 846706,
+    "child": [],
+    "tools": [
+      [
+        "read",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "grep",
+        false
+      ],
+      [
+        "read",
+        false
+      ],
+      [
+        "fetch_content",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "compute_bash",
+        false
+      ],
+      [
+        "write",
+        false
+      ],
+      [
+        "edit",
+        false
+      ],
+      [
+        "edit",
+        false
+      ]
+    ],
+    "sources": [
+      "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+      "https://www.federalreserve.gov/publications/october-2023-changes-in-us-family-finances-from-2019-to-2022.htm",
+      "https://www.nber.org/papers/w8876",
+      "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm",
+      "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+      "https://www.nber.org/be/20261/capital-gains-taxation-and-startup-founders",
+      "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "https://www.sec.gov/investor/pubs/assetallocation.htm",
+      "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits",
+      "https://www.nber.org/papers/w34512",
+      "https://www.sec.gov/files/13thingstoknowaboutinvesting.pdf",
+      "https://www.investor.gov/introduction-investing/getting-started/understanding-fees",
+      "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4",
+      "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+      "https://www.ubs.com/global/en/media/display-page-ndp/en-20250304-global-investment-returns-yearbook-2025.html",
+      "https://www.census.gov/library/working-papers/2018/adrm/carra-wp-2018-03.html",
+      "https://www.irs.gov/retirement-plans/matching-contributions-help-you-save-more-for-retirement"
+    ],
+    "answers": [
+      "默认最优策略（把‘最大化’理解为尽量提高十年后的实际净资产，同时控制破产/归零风险）：先把软件技能变成更高、可持续的现金收入并提高年度储蓄额；持续投向适合目标期限、低费且分散的资产；在职期间用小额/可控成本验证创业机会，保留上行但不把未上市股权或创业收入计入基础计划。若愿意接受极高的归零风险、只追求财富上限，创业有更高右尾，但现有资料不能证明对这个具体人有更高的期望净财富。",
+      "默认基准策略（不是数学上已证明的唯一最优解）：把软件技能变成更高且可持续的现金收入、提高年度储蓄额并自动投入低费分散资产；创业/早期股权先作为在职验证的上行选项，而非基础财富计划。只追财富上限、接受高概率失败的人，创业路径的右尾更大；但公开资料无法证明它对这位个人的期望十年净财富更高。以下以美国与美元作可核查示例，不能替代当地工资/税务规则。",
+      "默认基准策略（不是数学上已证明的唯一最优解）：把软件技能变成更高且可持续的现金收入、提高年度储蓄额并自动投入低费分散资产；创业/早期股权先作为在职验证的上行选项，而非基础财富计划。只追财富上限、接受高概率失败的人，创业路径的右尾更大；但公开资料无法证明它对这位个人的期望十年净财富更高。以下以美国与美元作可核查示例，不能替代当地工资/税务规则。",
+      "默认基准策略（不是数学上已证明的唯一最优解）：把软件技能变成更高且可持续的现金收入、提高年度储蓄额并自动投入低费分散资产；创业/早期股权先作为在职验证的上行选项，而非基础财富计划。只追财富上限、接受高概率失败的人，创业路径的右尾更大；但公开资料无法证明它对这位个人的期望十年净财富更高。以下以美国与美元作可核查示例，不能替代当地工资/税务规则。"
+    ],
+    "modelObservations": 0
+  }
+]
